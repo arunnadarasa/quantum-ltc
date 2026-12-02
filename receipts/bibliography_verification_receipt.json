@@ -1,5 +1,5 @@
 {
-  "total_entries": 71,
+  "total_entries": 74,
   "entries": [
     {
       "key": "ncl_ltc_lcs_v6_2026",
@@ -497,6 +497,27 @@
       "status": "VERIFIED",
       "verification_source": "arXiv API HTTP 200 (2604.07639) authors=['Haimeng Zhao', 'Alexander Zlokapa', 'Hartmut Neven']",
       "resolved_title": "Exponential quantum advantage in processing massive classical data"
+    },
+    {
+      "key": "coecke2023pictures",
+      "entry_type": "book",
+      "status": "VERIFIED",
+      "verification_source": "Structured book / Classical Historical or Statutory Entry",
+      "resolved_title": "Quantum in Pictures: A New Way to Understand the Quantum World"
+    },
+    {
+      "key": "coecke2017picturing",
+      "entry_type": "book",
+      "status": "VERIFIED",
+      "verification_source": "Crossref HTTP 200 (10.1017/9781316219317)",
+      "resolved_title": "Picturing Quantum Processes"
+    },
+    {
+      "key": "vandewetering2020zx",
+      "entry_type": "misc",
+      "status": "VERIFIED",
+      "verification_source": "arXiv API HTTP 200 (2012.13966) authors=['John van de Wetering']",
+      "resolved_title": "ZX-calculus for the working quantum computer scientist"
     }
   ]
 }

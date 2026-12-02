@@ -86,8 +86,9 @@ from quantum_ltc.world_model import (
     simulate_ace_htn_bp_rollout,
     simulate_non_markovian_quantum_comb_vs_markov,
 )
+from quantum_ltc.zx_pictures_calculus import run_zx_pictures_cpm_tier0_suite
 
-HARNESS_VERSION = "1.5.0"
+HARNESS_VERSION = "1.6.0"
 OPEN_CLINICAL_HAZARDS: tuple[str, ...] = (
     "H-LTC-01",
     "H-LTC-02",
@@ -117,6 +118,7 @@ SEALED_EXPERIMENTAL_RECEIPTS: tuple[str, ...] = (
     "clinical_swarmworld_v0_1_receipt.json",
     "clinical_swarmworld_v0_2_real_nhs_receipt.json",
     "tessa_ncl_bipartite_encoding_receipt.json",
+    "zx_pictures_cpm_comb_receipt.json",
 )
 
 
@@ -161,6 +163,13 @@ HARNESS_LANES: tuple[HarnessLaneSpec, ...] = (
         tier="tier0-offline",
         title="Moth Tessa Bipartite 9q/36q 32-PCN Loader (arXiv:2611.18440v1 Prop.1 + Eq.16 Ka + H-LTC-02 PGx)",
         classical_floor="Exact O(sum_d 2^{m_d}) Proposition 1 Super-Pixel Floor (<3 ms, 0L) + Exact 0L Sequence Lookup",
+        required_env=(),
+    ),
+    HarnessLaneSpec(
+        lane_id="zx-cpm-comb-audit",
+        tier="tier0-offline",
+        title="ZX-Pictures Open-Box 8q HUBO Compiler (52->28 CNOTs) + CPM Comb Causality & H-LTC-04 Maybe-Box Audit",
+        classical_floor="SciPy HiGHS McCormick MILP (0L, ~11 ms) + Exact CPM 4^n Superoperator Trace Check (<1e-14)",
         required_env=(),
     ),
     HarnessLaneSpec(
@@ -1493,6 +1502,24 @@ def _run_tier0_lane(lane_id: str, repo_root: Path) -> dict[str, Any]:
                 "lat36_capacity": lat36.total_capacity,
                 "zxy_flag_exact_pct": s36["binary_flag_exact_match_pct"],
                 "pgx_era2_832_pct": pgx["era2_832_postselected_2aa_constellation_pct"],
+            },
+            "elapsed_seconds": round(time.perf_counter() - t0, 3),
+        }
+
+    if lane_id == "zx-cpm-comb-audit":
+        zx_res = run_zx_pictures_cpm_tier0_suite()
+        hubo = zx_res["ncl_8q_hubo_phase_gadget_compiler"]
+        hltc04 = zx_res["cpm_comb_causality_and_hltc04"]["maybe_box_hltc04_postselection_audit"]
+        return {
+            "lane_id": lane_id,
+            "tier": "tier0-offline",
+            "passed": bool(zx_res["passed"]),
+            "metrics": {
+                "hubo_cnots_unfused": hubo["level0_unfused_cnot_count"],
+                "hubo_cnots_zx_hopf": hubo["level2_zx_gray_hopf_cnot_count"],
+                "hubo_unitary_err": round(float(hubo["unitary_op_norm_error_lvl0_vs_lvl2"]), 16),
+                "highs_0L_energy": hubo["classical_0L_highs_mccormick_milp_floor"]["ground_energy"],
+                "hltc04_t1_bias_pp": hltc04["t1_underestimation_bias_pp"],
             },
             "elapsed_seconds": round(time.perf_counter() - t0, 3),
         }

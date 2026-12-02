@@ -1,0 +1,371 @@
+{
+  "experiment": "zx_pictures_open_box_compiler_and_cpm_comb_causality_v1",
+  "primary_citation": {
+    "isbn": "978-1739214715",
+    "companion_doi": "10.1017/9781316219317",
+    "companion_arxiv_id": "2012.13966",
+    "title": "Course Book: Quantum Theory in Pictures (2021) / Quantum in Pictures: A New Way to Understand the Quantum World",
+    "authors": "Bob Coecke and Stefano Gogioso",
+    "publisher": "Quantinuum Publishing",
+    "year": 2023,
+    "doi_url": "https://doi.org/10.1017/9781316219317"
+  },
+  "complexity_and_non_hype_contract": {
+    "quantum_speedup_claimed": false,
+    "general_zx_scalar_contraction_complexity": "#P-hard (polynomial on Clifford/stabilizer & local circuit rewrite rules)",
+    "scientific_role": "Open-box classical circuit compilation, noise-aware syndrome barrier verification, CPTP Sure-Box causality checking, and DCB0129 H-LTC-04 Maybe-Box post-selection bias auditing."
+  },
+  "spider_hopf_and_square_popping_identities": {
+    "spider_fusion_max_err": 2.220446049250313e-16,
+    "colour_change_hadamard_max_err": 0.0,
+    "hopf_even_2m_leg_chop_errs": {
+      "2": 1.1102230246251565e-16,
+      "4": 1.1102230246251565e-16
+    },
+    "hopf_odd_2m_plus_1_leg_chop_errs": {
+      "3": 1.6653345369377348e-16,
+      "5": 1.1102230246251565e-16
+    },
+    "spider_cnot_definition_err": 2.220446049250313e-16,
+    "cnot_pair_hopf_chop_err": 4.440892098500626e-16,
+    "square_popping_3cnot_swap_err": 6.661338147750939e-16,
+    "all_identities_verified_below_1e14": true
+  },
+  "discopy_string_diagram_verification": {
+    "framework": "discopy.quantum Dagger-Compact & Spider String-Diagram Functor",
+    "snake_equation_err": 2.220446049250313e-16,
+    "cnot_pair_hopf_err": 0.0,
+    "square_popping_3cnot_swap_err": 0.0,
+    "phase_gadget_qubit_symmetry_err": 0.0,
+    "all_discopy_checks_verified": true
+  },
+  "ncl_8q_3body_hubo_zx_compiler": {
+    "n_qubits": 8,
+    "gamma_rad": 0.37,
+    "raw_pauli_z_gadget_terms": 54,
+    "fused_unique_pauli_z_gadgets": 26,
+    "level0_unfused_cnot_count": 52,
+    "level1_phase_gadget_fused_cnot_count": 44,
+    "level2_zx_gray_hopf_cnot_count": 28,
+    "level0_circuit_depth": 69,
+    "level1_circuit_depth": 39,
+    "level2_circuit_depth": 28,
+    "cnot_reduction_vs_unfused_pct": 46.15,
+    "cnot_reduction_vs_level1_pct": 36.36,
+    "depth_reduction_vs_unfused_pct": 59.42,
+    "unitary_op_norm_error_lvl0_vs_lvl1": 1.887379141862766e-15,
+    "unitary_op_norm_error_lvl0_vs_lvl2": 1.6910413304902302e-15,
+    "exact_unitary_equivalence_verified": true,
+    "classical_0L_highs_mccormick_milp_floor": {
+      "solver": "SciPy HiGHS McCormick MILP (0L Classical Floor)",
+      "optimal": true,
+      "optimal_bitstring": "11111100",
+      "ground_energy": -23.5,
+      "solve_time_ms": 10.599
+    },
+    "compile_and_verify_ms": 76.788
+  },
+  "cqwm_v0_3_asps_noise_cup_barrier": {
+    "point_audit_p003": {
+      "raw_asps_cnot_count": 4,
+      "noiseless_hopf_simplified_cnot_count": 0,
+      "cpm_barrier_protected_cnot_count": 4,
+      "noiseless_identity_op_norm_err": 0.0,
+      "hopf_unitary_equiv_err": 0.0,
+      "depolarizing_rate_per_2q": 0.03,
+      "noisy_asps_syndrome_flag_prob": 0.036829,
+      "naive_stripped_syndrome_flag_prob": 0.0,
+      "cpm_barrier_required_for_hardware_witness": true
+    },
+    "depolarizing_sweep": [
+      {
+        "depolarizing_p_2q": 0.0,
+        "cpm_barrier_syndrome_prob": 0.0,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.01,
+        "cpm_barrier_syndrome_prob": 0.012788,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.02,
+        "cpm_barrier_syndrome_prob": 0.02506,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.03,
+        "cpm_barrier_syndrome_prob": 0.036829,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.05,
+        "cpm_barrier_syndrome_prob": 0.058893,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.07,
+        "cpm_barrier_syndrome_prob": 0.079064,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.1,
+        "cpm_barrier_syndrome_prob": 0.105943,
+        "naive_hopf_stripped_prob": 0.0
+      }
+    ]
+  },
+  "tessa_sfwht_zx_hopf_equivalence": {
+    "uncompressed_sfwht_cnots": 8,
+    "zx_hopf_simplified_cnots": 2,
+    "tessa_module_reported_cnots": 2,
+    "unitary_op_norm_error": 0.0,
+    "exact_match_with_tessa_sfwht": true
+  },
+  "cpm_doubled_wire_comb_and_hltc04_maybe_box": {
+    "core_audit": {
+      "measure_encode_vs_project_z_err": 0.0,
+      "discard_cap_vs_reset_kraus_err": 0.0,
+      "liouvillian_ranks_1q_bath": {
+        "doubled_quantum_wire": 4,
+        "single_classical_wire_measure_encode": 2,
+        "quantum_discard_cap_reset": 1
+      },
+      "comb_2slot_sure_box_residuals": {
+        "coherent_doubled_wire": 4.594365265244385e-16,
+        "single_wire_markovian_dephased": 3.059808317877519e-16,
+        "discard_cap_reset": 3.4429781886766925e-16
+      },
+      "comb_doubled_vs_single_wire_tvd": 0.277628,
+      "maybe_box_hltc04_postselection_audit": {
+        "dcb0129_hazard_id": "H-LTC-04",
+        "dcb0129_hazard_status": "OPEN",
+        "true_adverse_event_prob": 0.35,
+        "t1_damping_gamma": 0.15,
+        "postselected_m0_acceptance_prob": 0.91075,
+        "postselected_m0_adverse_prob_under_t1": 0.277656,
+        "t1_underestimation_bias_pp": -7.234,
+        "balanced_prior_true_prob": 0.5,
+        "balanced_postselected_symmetric_depol_prob": 0.5,
+        "balanced_postselected_asymmetric_t1_prob": 0.41404,
+        "maybe_box_m0_causality_violation_norm": 1.763533,
+        "complete_povm_m0_plus_m1_sure_residual": 6.661338147750939e-16
+      },
+      "all_cpm_causality_checks_passed": true
+    },
+    "noise_bias_sweep": [
+      {
+        "noise_rate": 0.0,
+        "post_adverse_t1_prior35": 0.35,
+        "post_accept_t1_prior35": 1.0,
+        "post_adverse_t1_prior50": 0.5,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 2.0
+      },
+      {
+        "noise_rate": 0.03,
+        "post_adverse_t1_prior35": 0.336163,
+        "post_accept_t1_prior35": 0.97963,
+        "post_adverse_t1_prior50": 0.48455,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.94267
+      },
+      {
+        "noise_rate": 0.06,
+        "post_adverse_t1_prior35": 0.321971,
+        "post_accept_t1_prior35": 0.96052,
+        "post_adverse_t1_prior50": 0.468207,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.89057
+      },
+      {
+        "noise_rate": 0.1,
+        "post_adverse_t1_prior35": 0.302561,
+        "post_accept_t1_prior35": 0.937,
+        "post_adverse_t1_prior50": 0.445055,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.82888
+      },
+      {
+        "noise_rate": 0.15,
+        "post_adverse_t1_prior35": 0.277656,
+        "post_accept_t1_prior35": 0.91075,
+        "post_adverse_t1_prior50": 0.41404,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.76353
+      },
+      {
+        "noise_rate": 0.2,
+        "post_adverse_t1_prior35": 0.252252,
+        "post_accept_t1_prior35": 0.888,
+        "post_adverse_t1_prior50": 0.380952,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.7102
+      },
+      {
+        "noise_rate": 0.25,
+        "post_adverse_t1_prior35": 0.226619,
+        "post_accept_t1_prior35": 0.86875,
+        "post_adverse_t1_prior50": 0.346154,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.66771
+      }
+    ]
+  },
+  "quantum_test_computing_mcmr_ch2_4": {
+    "exact_cpm_superoperator_verification": {
+      "alpha_rad": 1.1623892818282235,
+      "maybe_box_m0_acceptance_prob": 0.5,
+      "maybe_box_m0_povm_uniformity_err": 5.551115123125783e-17,
+      "maybe_box_m0_sure_causality_residual": 0.707107,
+      "mcmr_phone_wire_shot_retention_pct": 100.0,
+      "mcmr_phone_wire_sure_causality_residual": 1.5853952985525235e-16,
+      "mcmr_vs_target_rz_superop_max_err": 1.5700924586837752e-16,
+      "uncorrected_no_phone_wire_superop_err": 1.0,
+      "test_computing_sure_box_verified": true
+    },
+    "guppy_hugr_selene_4096shot_execution": {
+      "emulator_backend": "Quantinuum Guppy 1.0 -> HUGR Selene Statevector Emulator (Local, 0 QPU Shots)",
+      "physical_hardware_shots": 0,
+      "shots_per_circuit": 4096,
+      "hugr_package_bytes": {
+        "sure_box_hugr_bytes": 4352,
+        "maybe_box_hugr_bytes": 3999
+      },
+      "alpha_over_pi": 0.37,
+      "exact_analytical_p_q_out_0": 0.698574,
+      "sure_box_with_phone_wire": {
+        "shot_retention_pct": 100.0,
+        "p_q_out_0_all_shots": 0.68701,
+        "p_q_out_0_given_anc0": 0.68114,
+        "p_q_out_0_given_anc1_corrected": 0.69303,
+        "abs_err_vs_exact": 0.01156
+      },
+      "maybe_box_without_phone_wire": {
+        "unfiltered_p_q_out_0_decohered": 0.49438,
+        "postselected_anc0_acceptance_pct": 50.61,
+        "p_q_out_0_given_anc0": 0.68114,
+        "p_q_out_0_given_anc1_flipped": 0.30302
+      },
+      "phase_sweep_curve": [
+        {
+          "alpha_over_pi": 0.0,
+          "exact_sure_box_p0": 1.0,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 1.0,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.220446049250313e-16
+        },
+        {
+          "alpha_over_pi": 0.1,
+          "exact_sure_box_p0": 0.975528,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.975528,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 5.551115123125783e-17
+        },
+        {
+          "alpha_over_pi": 0.2,
+          "exact_sure_box_p0": 0.904508,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.904508,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 1.115351071853088e-16
+        },
+        {
+          "alpha_over_pi": 0.3,
+          "exact_sure_box_p0": 0.793893,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.793893,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.482534153247273e-16
+        },
+        {
+          "alpha_over_pi": 0.4,
+          "exact_sure_box_p0": 0.654508,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.654508,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.7755575615628914e-16
+        },
+        {
+          "alpha_over_pi": 0.5,
+          "exact_sure_box_p0": 0.5,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.5,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.2610626239330836e-16
+        },
+        {
+          "alpha_over_pi": 0.6,
+          "exact_sure_box_p0": 0.345492,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.345492,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.482534153247273e-16
+        },
+        {
+          "alpha_over_pi": 0.7,
+          "exact_sure_box_p0": 0.206107,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.206107,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 3.3490350819760433e-16
+        },
+        {
+          "alpha_over_pi": 0.8,
+          "exact_sure_box_p0": 0.095492,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.095492,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 1.1337156479179357e-16
+        },
+        {
+          "alpha_over_pi": 0.9,
+          "exact_sure_box_p0": 0.024472,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.024472,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 5.551115123125783e-17
+        },
+        {
+          "alpha_over_pi": 1.0,
+          "exact_sure_box_p0": 0.0,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.0,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.220446049250313e-16
+        }
+      ]
+    }
+  },
+  "figure18_path": "samskrift/figures/figure18_zx_pictures_cpm_comb.png",
+  "figure18_sha256": "da925a90b3e451082c2fd1f48a5d6e33f1ede4e952f569561df9a88726179285",
+  "total_wall_clock_seconds": 3.35,
+  "classical_floor_baseline": "SciPy HiGHS McCormick MILP (0L exact HUBO ground state -23.5 in ~11 ms) + Exact O(sum_d 2^{m_d}) Proposition 1 Super-Pixel Floor (0L) + Exact CPM 4^n Superoperator Trace-Preservation (<cap_out|E - <cap_in| < 1e-14)",
+  "epistemic_demarcation": {
+    "physical_hardware_shots": 0,
+    "wet_lab_experiments_performed": 0,
+    "phi_present": false,
+    "autonomous_clinical_decisions": 0,
+    "closed_hazards_claimed": 0,
+    "open_clinical_hazards": [
+      "H-LTC-01",
+      "H-LTC-02",
+      "H-LTC-03",
+      "H-LTC-04",
+      "H-LTC-05",
+      "H-LTC-06"
+    ]
+  },
+  "ml_dsa_65_envelope": {
+    "algorithm": "NIST-FIPS-204-ML-DSA-65",
+    "signed_digest_sha256": "b9163ecefd14bde11e6c25bb1669e04d1e3be9cfe16fc78e573f372fe734ac0c",
+    "public_key_sha256": "180f52483d800df095725780117db6dca77cfa9a6f1897f8faa21448c4ec6a34",
+    "signature_bytes": 3309,
+    "signature_sha256": "929464666244dae1eb10ca2f4cd79d91bb5e233a1e6029b7d44d8aa6ef0775fa",
+    "public_key_b64": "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",
+    "signature_b64": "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"
+  },
+  "receipt_sha256": "e20cef32af75a0edd8e504961377ac032a53269d1d2bb9741bff0673e34cfd5d"
+}

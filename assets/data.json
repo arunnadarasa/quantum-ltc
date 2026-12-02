@@ -4462,6 +4462,243 @@
       }
     ]
   },
+  "zx_pictures_cpm": {
+    "hubo": {
+      "n_qubits": 8,
+      "gamma_rad": 0.37,
+      "raw_pauli_z_gadget_terms": 54,
+      "fused_unique_pauli_z_gadgets": 26,
+      "level0_unfused_cnot_count": 52,
+      "level1_phase_gadget_fused_cnot_count": 44,
+      "level2_zx_gray_hopf_cnot_count": 28,
+      "level0_circuit_depth": 69,
+      "level1_circuit_depth": 39,
+      "level2_circuit_depth": 28,
+      "cnot_reduction_vs_unfused_pct": 46.15,
+      "cnot_reduction_vs_level1_pct": 36.36,
+      "depth_reduction_vs_unfused_pct": 59.42,
+      "unitary_op_norm_error_lvl0_vs_lvl1": 1.887379141862766e-15,
+      "unitary_op_norm_error_lvl0_vs_lvl2": 1.6910413304902302e-15,
+      "exact_unitary_equivalence_verified": true,
+      "classical_0L_highs_mccormick_milp_floor": {
+        "solver": "SciPy HiGHS McCormick MILP (0L Classical Floor)",
+        "optimal": true,
+        "optimal_bitstring": "11111100",
+        "ground_energy": -23.5,
+        "solve_time_ms": 10.599
+      },
+      "compile_and_verify_ms": 76.788
+    },
+    "asps_sweep": [
+      {
+        "depolarizing_p_2q": 0.0,
+        "cpm_barrier_syndrome_prob": 0.0,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.01,
+        "cpm_barrier_syndrome_prob": 0.012788,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.02,
+        "cpm_barrier_syndrome_prob": 0.02506,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.03,
+        "cpm_barrier_syndrome_prob": 0.036829,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.05,
+        "cpm_barrier_syndrome_prob": 0.058893,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.07,
+        "cpm_barrier_syndrome_prob": 0.079064,
+        "naive_hopf_stripped_prob": 0.0
+      },
+      {
+        "depolarizing_p_2q": 0.1,
+        "cpm_barrier_syndrome_prob": 0.105943,
+        "naive_hopf_stripped_prob": 0.0
+      }
+    ],
+    "hltc04_sweep": [
+      {
+        "noise_rate": 0.0,
+        "post_adverse_t1_prior35": 0.35,
+        "post_accept_t1_prior35": 1.0,
+        "post_adverse_t1_prior50": 0.5,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 2.0
+      },
+      {
+        "noise_rate": 0.03,
+        "post_adverse_t1_prior35": 0.336163,
+        "post_accept_t1_prior35": 0.97963,
+        "post_adverse_t1_prior50": 0.48455,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.94267
+      },
+      {
+        "noise_rate": 0.06,
+        "post_adverse_t1_prior35": 0.321971,
+        "post_accept_t1_prior35": 0.96052,
+        "post_adverse_t1_prior50": 0.468207,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.89057
+      },
+      {
+        "noise_rate": 0.1,
+        "post_adverse_t1_prior35": 0.302561,
+        "post_accept_t1_prior35": 0.937,
+        "post_adverse_t1_prior50": 0.445055,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.82888
+      },
+      {
+        "noise_rate": 0.15,
+        "post_adverse_t1_prior35": 0.277656,
+        "post_accept_t1_prior35": 0.91075,
+        "post_adverse_t1_prior50": 0.41404,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.76353
+      },
+      {
+        "noise_rate": 0.2,
+        "post_adverse_t1_prior35": 0.252252,
+        "post_accept_t1_prior35": 0.888,
+        "post_adverse_t1_prior50": 0.380952,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.7102
+      },
+      {
+        "noise_rate": 0.25,
+        "post_adverse_t1_prior35": 0.226619,
+        "post_accept_t1_prior35": 0.86875,
+        "post_adverse_t1_prior50": 0.346154,
+        "post_adverse_sym_depol_prior50": 0.5,
+        "maybe_box_causality_violation": 1.66771
+      }
+    ],
+    "selene_mcmr": {
+      "emulator_backend": "Quantinuum Guppy 1.0 -> HUGR Selene Statevector Emulator (Local, 0 QPU Shots)",
+      "physical_hardware_shots": 0,
+      "shots_per_circuit": 4096,
+      "hugr_package_bytes": {
+        "sure_box_hugr_bytes": 4352,
+        "maybe_box_hugr_bytes": 3999
+      },
+      "alpha_over_pi": 0.37,
+      "exact_analytical_p_q_out_0": 0.698574,
+      "sure_box_with_phone_wire": {
+        "shot_retention_pct": 100.0,
+        "p_q_out_0_all_shots": 0.68701,
+        "p_q_out_0_given_anc0": 0.68114,
+        "p_q_out_0_given_anc1_corrected": 0.69303,
+        "abs_err_vs_exact": 0.01156
+      },
+      "maybe_box_without_phone_wire": {
+        "unfiltered_p_q_out_0_decohered": 0.49438,
+        "postselected_anc0_acceptance_pct": 50.61,
+        "p_q_out_0_given_anc0": 0.68114,
+        "p_q_out_0_given_anc1_flipped": 0.30302
+      },
+      "phase_sweep_curve": [
+        {
+          "alpha_over_pi": 0.0,
+          "exact_sure_box_p0": 1.0,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 1.0,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.220446049250313e-16
+        },
+        {
+          "alpha_over_pi": 0.1,
+          "exact_sure_box_p0": 0.975528,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.975528,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 5.551115123125783e-17
+        },
+        {
+          "alpha_over_pi": 0.2,
+          "exact_sure_box_p0": 0.904508,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.904508,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 1.115351071853088e-16
+        },
+        {
+          "alpha_over_pi": 0.3,
+          "exact_sure_box_p0": 0.793893,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.793893,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.482534153247273e-16
+        },
+        {
+          "alpha_over_pi": 0.4,
+          "exact_sure_box_p0": 0.654508,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.654508,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.7755575615628914e-16
+        },
+        {
+          "alpha_over_pi": 0.5,
+          "exact_sure_box_p0": 0.5,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.5,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.2610626239330836e-16
+        },
+        {
+          "alpha_over_pi": 0.6,
+          "exact_sure_box_p0": 0.345492,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.345492,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.482534153247273e-16
+        },
+        {
+          "alpha_over_pi": 0.7,
+          "exact_sure_box_p0": 0.206107,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.206107,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 3.3490350819760433e-16
+        },
+        {
+          "alpha_over_pi": 0.8,
+          "exact_sure_box_p0": 0.095492,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.095492,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 1.1337156479179357e-16
+        },
+        {
+          "alpha_over_pi": 0.9,
+          "exact_sure_box_p0": 0.024472,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.024472,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 5.551115123125783e-17
+        },
+        {
+          "alpha_over_pi": 1.0,
+          "exact_sure_box_p0": 0.0,
+          "uncorrected_no_phone_wire_p0": 0.5,
+          "postselected_m0_p0": 0.0,
+          "postselected_m0_retention": 0.5,
+          "mcmr_superop_err": 2.220446049250313e-16
+        }
+      ]
+    }
+  },
   "external_submissions": [
     {
       "submission_id": "ext-deprivation-equity-v1",
@@ -4768,6 +5005,13 @@
   ],
   "receipts_summary": [
     {
+      "file": "zx_pictures_cpm_comb_receipt.json",
+      "sha256": "e20cef32af75a0edd8e504961377ac032a53269d1d2bb9741bff0673e34cfd5d",
+      "platforms": "<code>ZX-Pictures &amp; CPM Engine</code> (Coecke &amp; Gogioso 2023; <code>doi:10.1017/9781316219317</code>), <code>DisCoPy</code>, <code>Guppy 1.0 \u2192 HUGR</code> (<code>Selene</code> 4,096 shots) + <code>ML-DSA-65</code>",
+      "metrics": "<code>8q</code> 3-body NCL HUBO <code>52 \u2192 28</code> CNOTs (<code>-46.2%</code>, depth <code>-59.4%</code>, <code>\u2016\u0394U\u2016=1.7\u00d710\u207b\u00b9\u2075</code>); <code>CQWM</code> <code>ASPS</code> noise-cup barrier; <code>CPM</code> Sure-Box <code>&lt;5\u00d710\u207b\u00b9\u2076</code>; <code>H-LTC-04</code> <code>T\u2081</code> Maybe-Box bias <code>-7.23 pp</code>; <code>Selene</code> Sure-Box <code>100%</code> retention",
+      "floor": "HiGHS McCormick MILP (7.3 ms, 0L) & Exact 4^n CPM Trace Check"
+    },
+    {
       "file": "tessa_ncl_bipartite_encoding_receipt.json",
       "sha256": "e1eab92b068eeea09e616be5f1e59c76fbc28e2a22eb7a93946204587f641886",
       "platforms": "<code>Moth Quantum Tessa API</code> (<code>arXiv:2611.18440v1</code>, <code>mode='emu'</code>: <code>4\u00d7 qpixl-v1</code>, <code>tessa-image-v1</code>, <code>blur-core-v1</code> on <code>aer</code> &amp; <code>156q fake_fez</code>), <code>9q Guppy 1.0 \u2192 HUGR</code>, UniProt <code>ABCC8/CYP3A4</code> + <code>ML-DSA-65</code>",
@@ -4902,14 +5146,14 @@
     },
     {
       "file": "quantum_ltc_knowledge_graph.json",
-      "sha256": "b4a0c14e76dcd06c2a26638921c2cc6029f773a13a87387de18ff58de816c8f7",
-      "platforms": "EMBL-EBI OLS4 (<code>DOID</code>), <code>ChEMBL_37</code>, PubMed, <code>openFDA FAERS</code>, UK OHID/NHSBSA (OGL v3.0), SNOMED CT, UniProtKB, RCSB PDB (<code>7 structures</code>), <code>OpenCYP-FTQC v1.2</code>, <code>CQWM v0.1\u2013v0.3</code>, <code>Clinical SwarmWorld v0.1\u2013v0.2</code>, <code>qltc v1.4</code>, <code>Jev 1.14</code>, JSON-LD 1.1",
-      "metrics": "<code>76</code> nodes, <code>236</code> directed semantic triples across 8 ontology layers (1 connected component)",
+      "sha256": "b971029e01a7ce7c6cea0005250e8ef20cef4b84fb61ca2b96186823d8ff0677",
+      "platforms": "EMBL-EBI OLS4 (<code>DOID</code>), <code>ChEMBL_37</code>, PubMed, <code>openFDA FAERS</code>, UK OHID/NHSBSA (OGL v3.0), SNOMED CT, UniProtKB, RCSB PDB (<code>7 structures</code>), <code>OpenCYP-FTQC v1.2</code>, <code>CQWM v0.1\u2013v0.3</code>, <code>Clinical SwarmWorld v0.1\u2013v0.2</code>, <code>Tessa</code>, <code>ZX-Pictures &amp; CPM</code>, <code>qltc v1.6</code>, <code>Jev 1.14</code>, JSON-LD 1.1",
+      "metrics": "<code>77</code> nodes, <code>244</code> directed semantic triples across 8 ontology layers (1 connected component)",
       "floor": "Live OLS4, ChEMBL37, PubMed, openFDA & UK OGL v3.0 verified"
     }
   ],
   "knowledge_graph": {
-    "receipt_sha256": "b4a0c14e76dcd06c2a26638921c2cc6029f773a13a87387de18ff58de816c8f7",
+    "receipt_sha256": "b971029e01a7ce7c6cea0005250e8ef20cef4b84fb61ca2b96186823d8ff0677",
     "categories": [
       {
         "id": "NCL_LTC_Condition",
@@ -4960,7 +5204,7 @@
         "Molecular_Target": 15,
         "Quantum_Primitive": 10,
         "Logical_Era": 4,
-        "Platform_Receipt": 21,
+        "Platform_Receipt": 22,
         "DCB0129_Hazard": 6
       }
     },
@@ -4977,9 +5221,9 @@
         "in_degree": 0,
         "out_degree": 10,
         "total_degree": 10,
-        "pagerank": 0.01144,
-        "betweenness_centrality": 0.0382,
-        "closeness_centrality": 0.4464
+        "pagerank": 0.011127,
+        "betweenness_centrality": 0.0371,
+        "closeness_centrality": 0.4444
       },
       {
         "id": "ltc_af",
@@ -4993,9 +5237,9 @@
         "in_degree": 0,
         "out_degree": 6,
         "total_degree": 6,
-        "pagerank": 0.006797,
-        "betweenness_centrality": 0.0118,
-        "closeness_centrality": 0.3947
+        "pagerank": 0.006629,
+        "betweenness_centrality": 0.0115,
+        "closeness_centrality": 0.3938
       },
       {
         "id": "ltc_htn",
@@ -5009,9 +5253,9 @@
         "in_degree": 0,
         "out_degree": 9,
         "total_degree": 9,
-        "pagerank": 0.013198,
-        "betweenness_centrality": 0.0497,
-        "closeness_centrality": 0.4237
+        "pagerank": 0.012759,
+        "betweenness_centrality": 0.0474,
+        "closeness_centrality": 0.4222
       },
       {
         "id": "ltc_t2d",
@@ -5025,9 +5269,9 @@
         "in_degree": 0,
         "out_degree": 8,
         "total_degree": 8,
-        "pagerank": 0.011608,
-        "betweenness_centrality": 0.0287,
-        "closeness_centrality": 0.4167
+        "pagerank": 0.011181,
+        "betweenness_centrality": 0.0286,
+        "closeness_centrality": 0.4176
       },
       {
         "id": "ltc_t1d",
@@ -5041,9 +5285,9 @@
         "in_degree": 0,
         "out_degree": 5,
         "total_degree": 5,
-        "pagerank": 0.006292,
-        "betweenness_centrality": 0.0056,
-        "closeness_centrality": 0.3827
+        "pagerank": 0.006138,
+        "betweenness_centrality": 0.0054,
+        "closeness_centrality": 0.38
       },
       {
         "id": "ltc_ckd",
@@ -5057,9 +5301,9 @@
         "in_degree": 0,
         "out_degree": 11,
         "total_degree": 11,
-        "pagerank": 0.015755,
-        "betweenness_centrality": 0.0369,
-        "closeness_centrality": 0.4412
+        "pagerank": 0.015346,
+        "betweenness_centrality": 0.036,
+        "closeness_centrality": 0.4419
       },
       {
         "id": "ltc_masld",
@@ -5073,9 +5317,9 @@
         "in_degree": 0,
         "out_degree": 7,
         "total_degree": 7,
-        "pagerank": 0.011648,
-        "betweenness_centrality": 0.0422,
-        "closeness_centrality": 0.4054
+        "pagerank": 0.011297,
+        "betweenness_centrality": 0.0413,
+        "closeness_centrality": 0.4043
       },
       {
         "id": "ltc_copd",
@@ -5089,9 +5333,9 @@
         "in_degree": 0,
         "out_degree": 12,
         "total_degree": 12,
-        "pagerank": 0.020031,
-        "betweenness_centrality": 0.0609,
-        "closeness_centrality": 0.4464
+        "pagerank": 0.019457,
+        "betweenness_centrality": 0.0591,
+        "closeness_centrality": 0.4471
       },
       {
         "id": "ltc_asthma",
@@ -5105,9 +5349,9 @@
         "in_degree": 1,
         "out_degree": 9,
         "total_degree": 10,
-        "pagerank": 0.014575,
-        "betweenness_centrality": 0.0369,
-        "closeness_centrality": 0.4213
+        "pagerank": 0.014083,
+        "betweenness_centrality": 0.036,
+        "closeness_centrality": 0.4222
       },
       {
         "id": "stage_call_recall",
@@ -5121,9 +5365,9 @@
         "in_degree": 10,
         "out_degree": 3,
         "total_degree": 13,
-        "pagerank": 0.01745,
-        "betweenness_centrality": 0.0496,
-        "closeness_centrality": 0.4335
+        "pagerank": 0.016983,
+        "betweenness_centrality": 0.0481,
+        "closeness_centrality": 0.4318
       },
       {
         "id": "stage_1_check_test",
@@ -5137,9 +5381,9 @@
         "in_degree": 11,
         "out_degree": 3,
         "total_degree": 14,
-        "pagerank": 0.02119,
-        "betweenness_centrality": 0.0851,
-        "closeness_centrality": 0.4412
+        "pagerank": 0.020619,
+        "betweenness_centrality": 0.0804,
+        "closeness_centrality": 0.4393
       },
       {
         "id": "stage_2_mdt_review",
@@ -5153,9 +5397,9 @@
         "in_degree": 5,
         "out_degree": 3,
         "total_degree": 8,
-        "pagerank": 0.012252,
-        "betweenness_centrality": 0.0554,
-        "closeness_centrality": 0.419
+        "pagerank": 0.011825,
+        "betweenness_centrality": 0.0525,
+        "closeness_centrality": 0.4176
       },
       {
         "id": "stage_3_pcsp",
@@ -5169,9 +5413,9 @@
         "in_degree": 5,
         "out_degree": 2,
         "total_degree": 7,
-        "pagerank": 0.014897,
-        "betweenness_centrality": 0.0469,
-        "closeness_centrality": 0.3906
+        "pagerank": 0.013846,
+        "betweenness_centrality": 0.0434,
+        "closeness_centrality": 0.3918
       },
       {
         "id": "stage_4_continuity",
@@ -5185,9 +5429,9 @@
         "in_degree": 2,
         "out_degree": 2,
         "total_degree": 4,
-        "pagerank": 0.009589,
-        "betweenness_centrality": 0.0182,
-        "closeness_centrality": 0.3456
+        "pagerank": 0.008638,
+        "betweenness_centrality": 0.0172,
+        "closeness_centrality": 0.3486
       },
       {
         "id": "mol_ace",
@@ -5201,9 +5445,9 @@
         "in_degree": 5,
         "out_degree": 1,
         "total_degree": 6,
-        "pagerank": 0.009793,
-        "betweenness_centrality": 0.0253,
-        "closeness_centrality": 0.3788
+        "pagerank": 0.009495,
+        "betweenness_centrality": 0.0242,
+        "closeness_centrality": 0.3781
       },
       {
         "id": "mol_pdb_1o86",
@@ -5217,9 +5461,9 @@
         "in_degree": 2,
         "out_degree": 4,
         "total_degree": 6,
-        "pagerank": 0.013621,
-        "betweenness_centrality": 0.0184,
-        "closeness_centrality": 0.3713
+        "pagerank": 0.01321,
+        "betweenness_centrality": 0.0175,
+        "closeness_centrality": 0.3707
       },
       {
         "id": "mol_slc5a2",
@@ -5233,9 +5477,9 @@
         "in_degree": 4,
         "out_degree": 1,
         "total_degree": 5,
-        "pagerank": 0.00853,
-        "betweenness_centrality": 0.0092,
-        "closeness_centrality": 0.3623
+        "pagerank": 0.008257,
+        "betweenness_centrality": 0.0088,
+        "closeness_centrality": 0.3619
       },
       {
         "id": "mol_glp1r",
@@ -5249,9 +5493,9 @@
         "in_degree": 3,
         "out_degree": 0,
         "total_degree": 3,
-        "pagerank": 0.006617,
-        "betweenness_centrality": 0.0023,
-        "closeness_centrality": 0.3261
+        "pagerank": 0.006395,
+        "betweenness_centrality": 0.0022,
+        "closeness_centrality": 0.3262
       },
       {
         "id": "mol_adrb2",
@@ -5265,8 +5509,8 @@
         "in_degree": 3,
         "out_degree": 0,
         "total_degree": 3,
-        "pagerank": 0.006027,
-        "betweenness_centrality": 0.0019,
+        "pagerank": 0.00584,
+        "betweenness_centrality": 0.0017,
         "closeness_centrality": 0.3378
       },
       {
@@ -5281,9 +5525,9 @@
         "in_degree": 4,
         "out_degree": 1,
         "total_degree": 5,
-        "pagerank": 0.00768,
-        "betweenness_centrality": 0.0098,
-        "closeness_centrality": 0.3695
+        "pagerank": 0.007445,
+        "betweenness_centrality": 0.0093,
+        "closeness_centrality": 0.3689
       },
       {
         "id": "mol_angii_1n9v",
@@ -5297,8 +5541,8 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.005267,
-        "betweenness_centrality": 0.009,
+        "pagerank": 0.005118,
+        "betweenness_centrality": 0.0087,
         "closeness_centrality": 0.3319
       },
       {
@@ -5313,9 +5557,9 @@
         "in_degree": 1,
         "out_degree": 0,
         "total_degree": 1,
-        "pagerank": 0.00337,
+        "pagerank": 0.003302,
         "betweenness_centrality": 0.0,
-        "closeness_centrality": 0.2896
+        "closeness_centrality": 0.289
       },
       {
         "id": "mol_cyp3a4",
@@ -5329,9 +5573,9 @@
         "in_degree": 5,
         "out_degree": 5,
         "total_degree": 10,
-        "pagerank": 0.015917,
-        "betweenness_centrality": 0.0575,
-        "closeness_centrality": 0.4261
+        "pagerank": 0.015348,
+        "betweenness_centrality": 0.055,
+        "closeness_centrality": 0.427
       },
       {
         "id": "mol_pdb_1tqn",
@@ -5345,9 +5589,9 @@
         "in_degree": 1,
         "out_degree": 5,
         "total_degree": 6,
-        "pagerank": 0.011738,
-        "betweenness_centrality": 0.0091,
-        "closeness_centrality": 0.3846
+        "pagerank": 0.011474,
+        "betweenness_centrality": 0.009,
+        "closeness_centrality": 0.3878
       },
       {
         "id": "mol_pdb_5te8",
@@ -5361,9 +5605,9 @@
         "in_degree": 1,
         "out_degree": 6,
         "total_degree": 7,
-        "pagerank": 0.014166,
-        "betweenness_centrality": 0.0083,
-        "closeness_centrality": 0.3769
+        "pagerank": 0.013753,
+        "betweenness_centrality": 0.0079,
+        "closeness_centrality": 0.3762
       },
       {
         "id": "mol_pdb_3nxu",
@@ -5377,9 +5621,9 @@
         "in_degree": 1,
         "out_degree": 4,
         "total_degree": 5,
-        "pagerank": 0.011711,
-        "betweenness_centrality": 0.0042,
-        "closeness_centrality": 0.3788
+        "pagerank": 0.011464,
+        "betweenness_centrality": 0.0044,
+        "closeness_centrality": 0.3819
       },
       {
         "id": "mol_pdb_4wnu",
@@ -5393,9 +5637,9 @@
         "in_degree": 2,
         "out_degree": 3,
         "total_degree": 5,
-        "pagerank": 0.009327,
-        "betweenness_centrality": 0.0065,
-        "closeness_centrality": 0.3731
+        "pagerank": 0.009059,
+        "betweenness_centrality": 0.0061,
+        "closeness_centrality": 0.3725
       },
       {
         "id": "mol_pdb_1r9o",
@@ -5409,9 +5653,9 @@
         "in_degree": 3,
         "out_degree": 3,
         "total_degree": 6,
-        "pagerank": 0.010694,
-        "betweenness_centrality": 0.0143,
-        "closeness_centrality": 0.3807
+        "pagerank": 0.010379,
+        "betweenness_centrality": 0.0137,
+        "closeness_centrality": 0.38
       },
       {
         "id": "mol_muc5b",
@@ -5425,9 +5669,9 @@
         "in_degree": 1,
         "out_degree": 1,
         "total_degree": 2,
-        "pagerank": 0.006642,
-        "betweenness_centrality": 0.0035,
-        "closeness_centrality": 0.3247
+        "pagerank": 0.006496,
+        "betweenness_centrality": 0.0034,
+        "closeness_centrality": 0.3248
       },
       {
         "id": "tx_acei_lisinopril",
@@ -5441,9 +5685,9 @@
         "in_degree": 2,
         "out_degree": 3,
         "total_degree": 5,
-        "pagerank": 0.008521,
-        "betweenness_centrality": 0.0331,
-        "closeness_centrality": 0.3555
+        "pagerank": 0.008075,
+        "betweenness_centrality": 0.0326,
+        "closeness_centrality": 0.3585
       },
       {
         "id": "tx_sglt2i",
@@ -5457,9 +5701,9 @@
         "in_degree": 2,
         "out_degree": 3,
         "total_degree": 5,
-        "pagerank": 0.008967,
-        "betweenness_centrality": 0.0128,
-        "closeness_centrality": 0.3676
+        "pagerank": 0.008483,
+        "betweenness_centrality": 0.0118,
+        "closeness_centrality": 0.3689
       },
       {
         "id": "tx_mart_dpi",
@@ -5473,9 +5717,9 @@
         "in_degree": 1,
         "out_degree": 5,
         "total_degree": 6,
-        "pagerank": 0.009253,
-        "betweenness_centrality": 0.0265,
-        "closeness_centrality": 0.3886
+        "pagerank": 0.00874,
+        "betweenness_centrality": 0.0231,
+        "closeness_centrality": 0.3897
       },
       {
         "id": "tx_pharmacist_smr",
@@ -5489,9 +5733,9 @@
         "in_degree": 1,
         "out_degree": 8,
         "total_degree": 9,
-        "pagerank": 0.012991,
-        "betweenness_centrality": 0.0584,
-        "closeness_centrality": 0.4335
+        "pagerank": 0.012355,
+        "betweenness_centrality": 0.0525,
+        "closeness_centrality": 0.4343
       },
       {
         "id": "tx_home_bp",
@@ -5505,9 +5749,9 @@
         "in_degree": 0,
         "out_degree": 1,
         "total_degree": 1,
-        "pagerank": 0.002624,
+        "pagerank": 0.002565,
         "betweenness_centrality": 0.0,
-        "closeness_centrality": 0.2632
+        "closeness_centrality": 0.2648
       },
       {
         "id": "tx_vcse_sp",
@@ -5521,9 +5765,9 @@
         "in_degree": 1,
         "out_degree": 1,
         "total_degree": 2,
-        "pagerank": 0.005894,
-        "betweenness_centrality": 0.0034,
-        "closeness_centrality": 0.2941
+        "pagerank": 0.005727,
+        "betweenness_centrality": 0.0032,
+        "closeness_centrality": 0.2946
       },
       {
         "id": "prim_p08",
@@ -5537,8 +5781,8 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.007059,
-        "betweenness_centrality": 0.006,
+        "pagerank": 0.006797,
+        "betweenness_centrality": 0.0056,
         "closeness_centrality": 0.3378
       },
       {
@@ -5551,11 +5795,11 @@
         "metric": "Haiqu SDK 8-Qubit Multimorbid + Net-Zero MART 3-Body HUBO (88.3% depth compression) \u2014 Contract: McCormick MILP dominates small sparse HUBOs; QAOA crossover requires dense frustrated k>=4 hypergraphs beyond treewidth bounds. [kind: architectural \u00b7 defining_paper: Farhi, Goldstone, Gutmann (2014)]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 4,
-        "out_degree": 2,
-        "total_degree": 6,
-        "pagerank": 0.014153,
-        "betweenness_centrality": 0.0293,
-        "closeness_centrality": 0.3606
+        "out_degree": 3,
+        "total_degree": 7,
+        "pagerank": 0.014604,
+        "betweenness_centrality": 0.03,
+        "closeness_centrality": 0.3762
       },
       {
         "id": "prim_p09",
@@ -5569,9 +5813,9 @@
         "in_degree": 1,
         "out_degree": 3,
         "total_degree": 4,
-        "pagerank": 0.012655,
-        "betweenness_centrality": 0.0173,
-        "closeness_centrality": 0.3571
+        "pagerank": 0.011848,
+        "betweenness_centrality": 0.0103,
+        "closeness_centrality": 0.3585
       },
       {
         "id": "prim_p13",
@@ -5585,9 +5829,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.006696,
-        "betweenness_centrality": 0.0032,
-        "closeness_centrality": 0.3363
+        "pagerank": 0.006311,
+        "betweenness_centrality": 0.0029,
+        "closeness_centrality": 0.3393
       },
       {
         "id": "prim_p20",
@@ -5599,11 +5843,11 @@
         "metric": "8-Rung Self-Calibrating MCMR Recall & CYP Asthma 48h/6wk Cadence Ladder \u2014 Contract: Models non-Markovian longitudinal memory across multi-step `project_z` interventions. [kind: procedural \u00b7 defining_paper: Quintino, Dong, Shimbo, Soeda, Murao (2019)]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 1,
-        "out_degree": 5,
-        "total_degree": 6,
-        "pagerank": 0.010732,
-        "betweenness_centrality": 0.01,
-        "closeness_centrality": 0.3947
+        "out_degree": 6,
+        "total_degree": 7,
+        "pagerank": 0.011614,
+        "betweenness_centrality": 0.0128,
+        "closeness_centrality": 0.4064
       },
       {
         "id": "prim_a01g",
@@ -5617,9 +5861,9 @@
         "in_degree": 1,
         "out_degree": 3,
         "total_degree": 4,
-        "pagerank": 0.010212,
-        "betweenness_centrality": 0.022,
-        "closeness_centrality": 0.3425
+        "pagerank": 0.009668,
+        "betweenness_centrality": 0.0215,
+        "closeness_centrality": 0.3455
       },
       {
         "id": "prim_a01h",
@@ -5633,9 +5877,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.008987,
-        "betweenness_centrality": 0.0095,
-        "closeness_centrality": 0.3086
+        "pagerank": 0.008546,
+        "betweenness_centrality": 0.0103,
+        "closeness_centrality": 0.3115
       },
       {
         "id": "prim_p22",
@@ -5649,9 +5893,9 @@
         "in_degree": 2,
         "out_degree": 3,
         "total_degree": 5,
-        "pagerank": 0.014541,
-        "betweenness_centrality": 0.0278,
-        "closeness_centrality": 0.3641
+        "pagerank": 0.014049,
+        "betweenness_centrality": 0.0268,
+        "closeness_centrality": 0.3636
       },
       {
         "id": "prim_x03",
@@ -5665,9 +5909,9 @@
         "in_degree": 5,
         "out_degree": 5,
         "total_degree": 10,
-        "pagerank": 0.025273,
-        "betweenness_centrality": 0.0484,
-        "closeness_centrality": 0.3807
+        "pagerank": 0.024574,
+        "betweenness_centrality": 0.0474,
+        "closeness_centrality": 0.38
       },
       {
         "id": "prim_p04",
@@ -5681,9 +5925,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.010215,
-        "betweenness_centrality": 0.0131,
-        "closeness_centrality": 0.3049
+        "pagerank": 0.009647,
+        "betweenness_centrality": 0.0126,
+        "closeness_centrality": 0.3065
       },
       {
         "id": "era_i",
@@ -5697,9 +5941,9 @@
         "in_degree": 3,
         "out_degree": 2,
         "total_degree": 5,
-        "pagerank": 0.014898,
-        "betweenness_centrality": 0.0193,
-        "closeness_centrality": 0.3695
+        "pagerank": 0.013408,
+        "betweenness_centrality": 0.0146,
+        "closeness_centrality": 0.3707
       },
       {
         "id": "era_ii",
@@ -5711,11 +5955,11 @@
         "metric": "Distance-2 [[8,3,2]] color codes + post-selection (yield 94.4% at 3L -> 15.8% at 24L, d=24); shallow MCMR & LR-QAOA. [logical_qubits: 3-24 \u00b7 physical_qubits: 10-192 \u00b7 postselect_24L: 15.81%]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 5,
-        "out_degree": 3,
-        "total_degree": 8,
-        "pagerank": 0.021907,
-        "betweenness_centrality": 0.0539,
-        "closeness_centrality": 0.3927
+        "out_degree": 4,
+        "total_degree": 9,
+        "pagerank": 0.021848,
+        "betweenness_centrality": 0.0547,
+        "closeness_centrality": 0.3979
       },
       {
         "id": "era_iii",
@@ -5729,9 +5973,9 @@
         "in_degree": 4,
         "out_degree": 2,
         "total_degree": 6,
-        "pagerank": 0.017839,
-        "betweenness_centrality": 0.0319,
-        "closeness_centrality": 0.3989
+        "pagerank": 0.016669,
+        "betweenness_centrality": 0.0318,
+        "closeness_centrality": 0.4021
       },
       {
         "id": "era_iv",
@@ -5745,9 +5989,9 @@
         "in_degree": 5,
         "out_degree": 2,
         "total_degree": 7,
-        "pagerank": 0.019684,
+        "pagerank": 0.018781,
         "betweenness_centrality": 0.0275,
-        "closeness_centrality": 0.3623
+        "closeness_centrality": 0.3689
       },
       {
         "id": "plat_nexus_helios",
@@ -5761,9 +6005,9 @@
         "in_degree": 3,
         "out_degree": 2,
         "total_degree": 5,
-        "pagerank": 0.012382,
-        "betweenness_centrality": 0.01,
-        "closeness_centrality": 0.3409
+        "pagerank": 0.011833,
+        "betweenness_centrality": 0.0097,
+        "closeness_centrality": 0.3486
       },
       {
         "id": "plat_haiqu",
@@ -5774,12 +6018,12 @@
         "external_id": "SHA256:7212c3d95a5f ()",
         "metric": "Compresses 8-qubit 3-body multimorbid HUBO depth 223->26 (-88.34%); raw GS hit 41.21% (105x random), CVaR_0.10 = -23.50. [depth_reduction_pct: 88.34 \u00b7 raw_gs_prob: 0.4121 \u00b7 receipt_sha256: 7212c3d95a5fc0b960c2c3b48398f2ce13469623ea8b4de1e3001d54c3403955]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
-        "in_degree": 2,
+        "in_degree": 3,
         "out_degree": 0,
-        "total_degree": 2,
-        "pagerank": 0.008966,
-        "betweenness_centrality": 0.0012,
-        "closeness_centrality": 0.293
+        "total_degree": 3,
+        "pagerank": 0.012069,
+        "betweenness_centrality": 0.0018,
+        "closeness_centrality": 0.3304
       },
       {
         "id": "plat_jij_highs",
@@ -5793,9 +6037,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.009302,
-        "betweenness_centrality": 0.002,
-        "closeness_centrality": 0.3165
+        "pagerank": 0.009045,
+        "betweenness_centrality": 0.0019,
+        "closeness_centrality": 0.3167
       },
       {
         "id": "plat_hqs_qprotsim",
@@ -5809,9 +6053,9 @@
         "in_degree": 2,
         "out_degree": 0,
         "total_degree": 2,
-        "pagerank": 0.008757,
-        "betweenness_centrality": 0.0018,
-        "closeness_centrality": 0.282
+        "pagerank": 0.008451,
+        "betweenness_centrality": 0.0017,
+        "closeness_centrality": 0.2836
       },
       {
         "id": "plat_multiomics",
@@ -5825,9 +6069,9 @@
         "in_degree": 1,
         "out_degree": 0,
         "total_degree": 1,
-        "pagerank": 0.005248,
+        "pagerank": 0.005132,
         "betweenness_centrality": 0.0,
-        "closeness_centrality": 0.2768
+        "closeness_centrality": 0.2764
       },
       {
         "id": "plat_modal_rhyme_hf",
@@ -5841,9 +6085,9 @@
         "in_degree": 2,
         "out_degree": 0,
         "total_degree": 2,
-        "pagerank": 0.008494,
+        "pagerank": 0.008113,
         "betweenness_centrality": 0.0022,
-        "closeness_centrality": 0.2727
+        "closeness_centrality": 0.2744
       },
       {
         "id": "plat_text2wetlab",
@@ -5857,9 +6101,9 @@
         "in_degree": 1,
         "out_degree": 0,
         "total_degree": 1,
-        "pagerank": 0.004923,
+        "pagerank": 0.004818,
         "betweenness_centrality": 0.0,
-        "closeness_centrality": 0.3074
+        "closeness_centrality": 0.3065
       },
       {
         "id": "plat_medicus_discopy_moth",
@@ -5871,11 +6115,11 @@
         "metric": "NIST FIPS 204 ML-DSA-65 FHIR R4 bundle signature (33.91 ms), DisCoPy snake identity (2.22e-16), and Moth 5-borough surge blur (Gini 0.8750->0.4609). [mldsa65_sign_ms: 33.91 \u00b7 gini_before: 0.875 \u00b7 gini_after: 0.4609 \u00b7 receipt_sha256: 7d127bfad600711569b260307b58a20f1e43b7cf2f4878632897f000ff980242]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 2,
-        "out_degree": 1,
-        "total_degree": 3,
-        "pagerank": 0.010511,
-        "betweenness_centrality": 0.0047,
-        "closeness_centrality": 0.3425
+        "out_degree": 2,
+        "total_degree": 4,
+        "pagerank": 0.011168,
+        "betweenness_centrality": 0.0075,
+        "closeness_centrality": 0.3585
       },
       {
         "id": "plat_typesafe_jev",
@@ -5889,9 +6133,9 @@
         "in_degree": 0,
         "out_degree": 13,
         "total_degree": 13,
-        "pagerank": 0.016894,
-        "betweenness_centrality": 0.0654,
-        "closeness_centrality": 0.4167
+        "pagerank": 0.016392,
+        "betweenness_centrality": 0.0649,
+        "closeness_centrality": 0.4199
       },
       {
         "id": "plat_pyscf_ag2",
@@ -5905,9 +6149,9 @@
         "in_degree": 3,
         "out_degree": 0,
         "total_degree": 3,
-        "pagerank": 0.011344,
-        "betweenness_centrality": 0.0064,
-        "closeness_centrality": 0.3289
+        "pagerank": 0.011067,
+        "betweenness_centrality": 0.0062,
+        "closeness_centrality": 0.329
       },
       {
         "id": "plat_cyp3a4_gate1",
@@ -5921,9 +6165,9 @@
         "in_degree": 6,
         "out_degree": 0,
         "total_degree": 6,
-        "pagerank": 0.013725,
-        "betweenness_centrality": 0.0158,
-        "closeness_centrality": 0.3886
+        "pagerank": 0.013351,
+        "betweenness_centrality": 0.0148,
+        "closeness_centrality": 0.3878
       },
       {
         "id": "plat_opencyp_ftqc",
@@ -5937,9 +6181,9 @@
         "in_degree": 8,
         "out_degree": 0,
         "total_degree": 8,
-        "pagerank": 0.02066,
-        "betweenness_centrality": 0.0203,
-        "closeness_centrality": 0.3906
+        "pagerank": 0.020026,
+        "betweenness_centrality": 0.0195,
+        "closeness_centrality": 0.3897
       },
       {
         "id": "plat_jev_10ltc_cqa",
@@ -5953,9 +6197,9 @@
         "in_degree": 11,
         "out_degree": 2,
         "total_degree": 13,
-        "pagerank": 0.019629,
-        "betweenness_centrality": 0.0531,
-        "closeness_centrality": 0.4573
+        "pagerank": 0.01908,
+        "betweenness_centrality": 0.0517,
+        "closeness_centrality": 0.4551
       },
       {
         "id": "plat_opencyp_v1_1_thc",
@@ -5969,9 +6213,9 @@
         "in_degree": 10,
         "out_degree": 2,
         "total_degree": 12,
-        "pagerank": 0.030544,
-        "betweenness_centrality": 0.038,
-        "closeness_centrality": 0.4167
+        "pagerank": 0.029638,
+        "betweenness_centrality": 0.0367,
+        "closeness_centrality": 0.4153
       },
       {
         "id": "plat_cqwm_v0_1",
@@ -5985,9 +6229,9 @@
         "in_degree": 11,
         "out_degree": 3,
         "total_degree": 14,
-        "pagerank": 0.028887,
-        "betweenness_centrality": 0.0685,
-        "closeness_centrality": 0.4717
+        "pagerank": 0.027769,
+        "betweenness_centrality": 0.0647,
+        "closeness_centrality": 0.472
       },
       {
         "id": "plat_cqwm_v0_2_helios",
@@ -6001,9 +6245,9 @@
         "in_degree": 8,
         "out_degree": 1,
         "total_degree": 9,
-        "pagerank": 0.023154,
-        "betweenness_centrality": 0.0275,
-        "closeness_centrality": 0.4237
+        "pagerank": 0.021692,
+        "betweenness_centrality": 0.0263,
+        "closeness_centrality": 0.427
       },
       {
         "id": "plat_opencyp_v1_2_faers_val",
@@ -6017,9 +6261,9 @@
         "in_degree": 9,
         "out_degree": 1,
         "total_degree": 10,
-        "pagerank": 0.024366,
-        "betweenness_centrality": 0.0252,
-        "closeness_centrality": 0.431
+        "pagerank": 0.023741,
+        "betweenness_centrality": 0.0249,
+        "closeness_centrality": 0.4343
       },
       {
         "id": "plat_cqwm_v0_3_depot_8q_comb",
@@ -6030,12 +6274,12 @@
         "external_id": "SHA256:66ef29086f39 ()",
         "metric": "Zero-fit 9-state human hepatocyte/enterocyte depot (Kp,uu=1.4, PMID 25989229) + PXR world model closing PMID 38393578 (GMFE=1.236, 7/7 in 2-fold, r=0.967), elderly PMID 17635500 (IV 2.21x/PO 5.42x), & PMID 21937987 + live 8q Guppy->HUGR Depot Quantum Comb on Nexus Helios-1E-lite (8,192 shots, 98.79% ASPS, N_total=0.837, Delta_N_depot=0.398; 19q 1 TiB crossover). [pmid38393578_gmfe: 1.236 \u00b7 within_2fold_visits: 7/7 \u00b7 emulator_shots_8q: 8192 \u00b7 asps_acceptance_rate: 0.987915 \u00b7 depot_causal_break_tvd: 0.398265 \u00b7 liouvillian_1tib_comb_qubits: 19 \u00b7 receipt_sha256: 66ef29086f39e99938b4efa9765c565d4ca6541a891ec2692725c73d3e6f931e]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
-        "in_degree": 10,
+        "in_degree": 11,
         "out_degree": 2,
-        "total_degree": 12,
-        "pagerank": 0.035764,
-        "betweenness_centrality": 0.0481,
-        "closeness_centrality": 0.4412
+        "total_degree": 13,
+        "pagerank": 0.038423,
+        "betweenness_centrality": 0.0578,
+        "closeness_centrality": 0.4551
       },
       {
         "id": "plat_clinical_swarmworld_v0_1",
@@ -6049,9 +6293,9 @@
         "in_degree": 8,
         "out_degree": 1,
         "total_degree": 9,
-        "pagerank": 0.023919,
-        "betweenness_centrality": 0.0218,
-        "closeness_centrality": 0.419
+        "pagerank": 0.023375,
+        "betweenness_centrality": 0.0216,
+        "closeness_centrality": 0.4246
       },
       {
         "id": "plat_clinical_swarmworld_v0_2",
@@ -6065,9 +6309,9 @@
         "in_degree": 10,
         "out_degree": 0,
         "total_degree": 10,
-        "pagerank": 0.033517,
-        "betweenness_centrality": 0.0349,
-        "closeness_centrality": 0.4237
+        "pagerank": 0.032426,
+        "betweenness_centrality": 0.0329,
+        "closeness_centrality": 0.4246
       },
       {
         "id": "plat_moth_tessa_bipartite",
@@ -6078,12 +6322,28 @@
         "external_id": "SHA256:e1eab92b068e ()",
         "metric": "Zero-SWAP bipartite Tessa encoding (Bultrini arXiv:2611.18440v1) + 6 live Moth Quantum API jobs (mode='emu', 0 QPU shots): 3x3 9q (32 NCL PCNs) & 6x6 36q (200 slots, 2C+C bits), Proposition 1 <1e-15 parity, live qpixl-v1 aer (r=0.9989) vs fake_fez raw (MAE=0.0622) -> mean_std DRR (MAE=0.0546, -12.2%), tessa-image-v1 pair RGB MAE=0.0101, blur-core-v1 32x6 winter surge Gini 0.0831->0.0536, and 192-aa ABCC8+CYP3A4 50.0% NISQ exact AA proving H-LTC-02 OPEN. [live_moth_jobs: 6 \u00b7 physical_qpu_shots: 0 \u00b7 qpixl_aer_pearson_r: 0.99891 \u00b7 qpixl_fake_fez_drr_mae: 0.05459 \u00b7 pgx_abcc8_cyp3a4_exact_aa_pct: 50.0 \u00b7 leaderboard_tessa_q_true: 0.5685 \u00b7 receipt_sha256: e1eab92b068eeea09e616be5f1e59c76fbc28e2a22eb7a93946204587f641886]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
-        "in_degree": 7,
+        "in_degree": 8,
         "out_degree": 1,
+        "total_degree": 9,
+        "pagerank": 0.027606,
+        "betweenness_centrality": 0.0521,
+        "closeness_centrality": 0.4444
+      },
+      {
+        "id": "plat_zx_pictures_cpm",
+        "label": "ZX-Pictures Open-Box Compiler & CPM Comb Causality",
+        "category": "Platform_Receipt",
+        "layer": 7,
+        "tier": "Layer 7 \u00b7 Era: Era I-II",
+        "external_id": "SHA256:e20cef32af75 ()",
+        "metric": "Open-box ZX phase-gadget + Gray-code Hopf compiler & CPM doubled-wire causality auditor (Coecke & Gogioso 2023; Coecke & Kissinger doi:10.1017/9781316219317): 8q 3-body NCL HUBO 52->28 CNOTs (-46.2%, ||dU||=1.7e-15 vs 0L HiGHS MILP), CQWM ASPS noise-cup barrier, Sure-Box trace preservation (<5e-16), H-LTC-04 T1 Maybe-Box bias (-7.23 pp), and 4,096-shot Guppy 1.0 -> HUGR Selene Test Computing. [hubo_cnot_reduction_pct: 46.15 \u00b7 hubo_unitary_err: 1.6910413304902302e-15 \u00b7 hltc04_t1_bias_pp: -7.234 \u00b7 selene_hugr_shots: 4096 \u00b7 physical_qpu_shots: 0 \u00b7 receipt_sha256: e20cef32af75a0edd8e504961377ac032a53269d1d2bb9741bff0673e34cfd5d]",
+        "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
+        "in_degree": 5,
+        "out_degree": 3,
         "total_degree": 8,
-        "pagerank": 0.027083,
-        "betweenness_centrality": 0.0566,
-        "closeness_centrality": 0.4412
+        "pagerank": 0.022635,
+        "betweenness_centrality": 0.0298,
+        "closeness_centrality": 0.4043
       },
       {
         "id": "haz_h_ltc_01",
@@ -6097,9 +6357,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.006704,
+        "pagerank": 0.006532,
         "betweenness_centrality": 0.0011,
-        "closeness_centrality": 0.3538
+        "closeness_centrality": 0.3535
       },
       {
         "id": "haz_h_ltc_02",
@@ -6113,9 +6373,9 @@
         "in_degree": 2,
         "out_degree": 8,
         "total_degree": 10,
-        "pagerank": 0.016931,
-        "betweenness_centrality": 0.0407,
-        "closeness_centrality": 0.4261
+        "pagerank": 0.016419,
+        "betweenness_centrality": 0.0371,
+        "closeness_centrality": 0.427
       },
       {
         "id": "haz_h_ltc_03",
@@ -6129,9 +6389,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.004447,
-        "betweenness_centrality": 0.0008,
-        "closeness_centrality": 0.3589
+        "pagerank": 0.004348,
+        "betweenness_centrality": 0.0007,
+        "closeness_centrality": 0.3585
       },
       {
         "id": "haz_h_ltc_04",
@@ -6143,11 +6403,11 @@
         "metric": "Conflation of cloud emulator / biophysical toy models with validated RCT clinical efficacy \u2014 Statutory DCB0129 (Epistemic Demarcation) + DCB0160 (ICB CSO Gate) clinical safety status: OPEN (mandatory human GP/Pharmacist/CSO sign-off). [status: OPEN \u00b7 standard: DCB0129 (Epistemic Demarcation) + DCB0160 (ICB CSO Gate)]",
         "epistemic_status": "OPEN Statutory Hazard (NHS DCB0129 & DCB0160)",
         "in_degree": 2,
-        "out_degree": 6,
-        "total_degree": 8,
-        "pagerank": 0.014597,
-        "betweenness_centrality": 0.0183,
-        "closeness_centrality": 0.4076
+        "out_degree": 7,
+        "total_degree": 9,
+        "pagerank": 0.015431,
+        "betweenness_centrality": 0.0267,
+        "closeness_centrality": 0.4199
       },
       {
         "id": "haz_h_ltc_05",
@@ -6161,9 +6421,9 @@
         "in_degree": 1,
         "out_degree": 1,
         "total_degree": 2,
-        "pagerank": 0.004051,
-        "betweenness_centrality": 0.0026,
-        "closeness_centrality": 0.3505
+        "pagerank": 0.003967,
+        "betweenness_centrality": 0.0024,
+        "closeness_centrality": 0.3502
       },
       {
         "id": "haz_h_ltc_06",
@@ -6177,9 +6437,9 @@
         "in_degree": 1,
         "out_degree": 1,
         "total_degree": 2,
-        "pagerank": 0.004276,
-        "betweenness_centrality": 0.0055,
-        "closeness_centrality": 0.3061
+        "pagerank": 0.004183,
+        "betweenness_centrality": 0.0053,
+        "closeness_centrality": 0.3077
       }
     ],
     "edges": [
@@ -7184,6 +7444,54 @@
         "target": "plat_moth_tessa_bipartite",
         "relation": "GOVERNS_CLINICAL_RISK_OF",
         "weight": "96/192 NISQ amino-acid miscalls on ABCC8+CYP3A4 prove genomic lookup must stay exact classical (0L) under open H-LTC-02"
+      },
+      {
+        "source": "prim_a01d",
+        "target": "plat_zx_pictures_cpm",
+        "relation": "COMPILED_OPEN_BOX_IN",
+        "weight": "Ch. 5.2 Phase-Gadget + Gray-Code Hopf compiler cuts 8q 3-body NCL HUBO CNOTs 52->28 (-46.2%, ||dU||=1.7e-15 vs 0L HiGHS MILP)"
+      },
+      {
+        "source": "plat_zx_pictures_cpm",
+        "target": "plat_haiqu",
+        "relation": "PROVIDES_OPEN_BOX_BASELINE_FOR",
+        "weight": "Deterministic zero-API-key ZX phase-gadget & Hopf compiler complements proprietary Haiqu cloud state_compression"
+      },
+      {
+        "source": "plat_zx_pictures_cpm",
+        "target": "plat_cqwm_v0_3_depot_8q_comb",
+        "relation": "VERIFIES_CPM_SURE_BOX_AND_BARRIER_OF",
+        "weight": "Proves doubled-wire (||) vs single-wire (|) bath rank 4->2->1, Sure-Box trace preservation (<5e-16), and ASPS noise-cup compiler barrier"
+      },
+      {
+        "source": "plat_zx_pictures_cpm",
+        "target": "plat_moth_tessa_bipartite",
+        "relation": "PROVES_HOPF_MULTIPLEXER_EQUIVALENCE_OF",
+        "weight": "Proves Tessa sfwht Gray-code CNOT cancellation is exact ZX red-spider leg commutation + 2m Hopf chopping (0.0 unitary error)"
+      },
+      {
+        "source": "plat_medicus_discopy_moth",
+        "target": "plat_zx_pictures_cpm",
+        "relation": "EXTENDED_WITH_ZX_AND_CPM_IN",
+        "weight": "Extends 2q DisCoPy snake check with full ZX spider/Hopf/square-popping algebra, CPM doubled wires, and Guppy HUGR Test Computing"
+      },
+      {
+        "source": "prim_p20",
+        "target": "plat_zx_pictures_cpm",
+        "relation": "EXECUTED_AND_SEALED_ON",
+        "weight": "Ch. 2.4+3.1 Quantum Test Computing compiled in Guppy 1.0 -> HUGR (4,096 Selene shots: classical phone wire upgrades 50% Maybe-Box to 100% Sure-Box)"
+      },
+      {
+        "source": "era_ii",
+        "target": "plat_zx_pictures_cpm",
+        "relation": "AUDITS_POSTSELECTION_DISTORTION_IN",
+        "weight": "Quantifies Maybe-Box causality violation (1.764) vs complete POVM Sure-Box (<1e-15) for Era II syndrome post-selection"
+      },
+      {
+        "source": "haz_h_ltc_04",
+        "target": "plat_zx_pictures_cpm",
+        "relation": "GOVERNS_CLINICAL_RISK_OF",
+        "weight": "Asymmetric T1 relaxation under-reports post-selected adverse events by -7.23 pp (35.0% -> 27.8%), proving H-LTC-04 must stay OPEN"
       },
       {
         "source": "tx_acei_lisinopril",

@@ -29,7 +29,7 @@ jobs:
           uv venv .venv
           uv pip install --python .venv/bin/python "numpy>=1.26" "scipy>=1.13" "dilithium-py>=1.2" "networkx>=3.2"
 
-      - name: Verify 19 provenance artifacts, ML-DSA-65 envelopes, 15 FCIDUMPs, 75-node KG, 32-PCN UK OGL v3.0 twin & 3 PDFs
+      - name: Verify 21 provenance artifacts, ML-DSA-65 envelopes, 15 FCIDUMPs, 77-node KG, 32-PCN UK OGL v3.0 twin & 3 PDFs
         run: |
           .venv/bin/python - <<'PY'
           import base64, hashlib, json
@@ -40,7 +40,7 @@ jobs:
           root = Path(".")
           data = json.loads((root / "assets" / "data.json").read_text())
           prov = data["receipts_summary"]
-          assert len(prov) >= 20, f"Expected >=20 provenance entries, got {len(prov)}"
+          assert len(prov) >= 21, f"Expected >=21 provenance entries, got {len(prov)}"
 
           verified_receipts = 0
           verified_pqc = 0
@@ -93,14 +93,14 @@ jobs:
           assert len(twin["pcns"]) == 32 and twin["total_registered_patients"] == 1810301
           assert twin["phi_present"] is False and "Open Government Licence v3.0" in json.dumps(twin)
 
-          # 76-Node / 236-Triple Connected KG
+          # 77-Node / 244-Triple Connected KG
           kg = json.loads((root / "receipts" / "quantum_ltc_knowledge_graph.json").read_text())
           g = nx.Graph()
           for n in kg["nodes"]:
               g.add_node(n["id"])
           for e in kg["edges"]:
               g.add_edge(e["source"], e["target"])
-          assert len(kg["nodes"]) == 76 and len(kg["edges"]) == 236
+          assert len(kg["nodes"]) == 77 and len(kg["edges"]) == 244
           assert nx.number_connected_components(g) == 1
 
           # 15 OpenCYP-FTQC v1.2 FCIDUMPs + 3 Compiled Samskrift PDFs
@@ -110,7 +110,7 @@ jobs:
               pdf_path = root / "downloads" / pdf_name
               assert pdf_path.exists() and pdf_path.stat().st_size > 500_000, f"Missing/empty PDF {pdf_path}"
 
-          print(f"[qltc-portal-ci] PASS — {verified_receipts} SHA-256 receipts, {verified_pqc} ML-DSA-65 envelopes, 15 FCIDUMPs, 75-node KG, 32-PCN UK OGL v3.0 twin & 3 PDFs verified.")
+          print(f"[qltc-portal-ci] PASS — {verified_receipts} SHA-256 receipts, {verified_pqc} ML-DSA-65 envelopes, 15 FCIDUMPs, 77-node KG, 32-PCN UK OGL v3.0 twin & 3 PDFs verified.")
           PY
 
       - name: Verify External Benchmark Submissions & Pull Request Gate (8-seed replay + AST sandbox + ML-DSA-65)

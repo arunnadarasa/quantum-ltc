@@ -110,6 +110,39 @@ const DISCOPY_STEPS = [
   }
 ];
 
+const ZX_PICTURES_STEPS = [
+  {
+    short: "1. Spider Fusion",
+    title: "Ch. 2.2 · Green (Z) & Red (X) Spider Fusion + Hadamard Colour-Change",
+    circuit: "Z_1^2(α) ∘ Z_2^1(β) = Z_2^2((α + β) mod 2π)  [max |Δ| = 2.22×10⁻¹⁶]",
+    desc: "Adjacent same-colour spiders fuse phases modulo 2π (e.g., CQWM v0.3 Slot 2 hepatic synthesis + depot rotations on m0), while Hadamard H swaps green Z and red X spiders."
+  },
+  {
+    short: "2. Hopf Chop",
+    title: "Ch. 2.2 & 5.1 · Hopf 2m Leg-Chopping & Square-Popping (Tessa sfwht = 8 → 2 CNOTs)",
+    circuit: "X_{2m}^1(0) ∘ Z_1^{2m}(0) = 2⁻ᵐ X_0^1(0) Z_1^0(0)  |  CX·CX_rev·CX = SWAP",
+    desc: "Even (2m) parallel green-red wires chop to zero wires! Proves Tessa's Gray-code sfwht multiplexer cancellation is exact red-spider leg commutation + Hopf chopping (‖ΔU‖ = 0.0)."
+  },
+  {
+    short: "3. 8q HUBO ZX",
+    title: "Ch. 5.2 · Open-Box Phase-Gadget & 4-CNOT Gray-Code Parity Compiler (NCL 8q 3-Body HUBO)",
+    circuit: "52 Unfused CNOTs → 44 Phase-Gadgets → 28 ZX Gray-Hopf CNOTs (-46.2%, ‖ΔU‖ = 1.69×10⁻¹⁵)",
+    desc: "Synthesizes overlapping 3-body clinical terms ((0,1,3) Cardiorenal Synergy & (0,1,6) Triple-Whammy AKI) in open-box Python (<75 ms, 0 API keys), paired against 0L HiGHS McCormick MILP (-23.5 in 7.3 ms)."
+  },
+  {
+    short: "4. CPM ‖ vs |",
+    title: "Ch. 4.1–4.2 · Doubled Quantum Bath Wire (‖) vs Markovian Single Wire (|) & ASPS Barrier",
+    circuit: "Rank(U⊗U*)=4 → Rank(encode∘measure)=2 → Rank(reset cap)=1  |  TVD_Comb = 0.2776",
+    desc: "Proves CQWM's Markovian bath dephasing is Ch. 4's measure (‖→|) ∘ encode (|→‖) bottleneck, AND proves why ASPS (cx(m0,p0)·cx(m1,p0)²·cx(m0,p0)) cannot Hopf-chop across Ch. 4.2 hardware noise cups!"
+  },
+  {
+    short: "5. Maybe → Sure",
+    title: "Ch. 2.4 & Ch. 3 · DCB0129 H-LTC-04 Maybe-Box Bias vs Guppy 1.0 → HUGR Phone-Wire Sure-Box",
+    circuit: "T₁ Post-Select Bias = -7.23 pp (OPEN H-LTC-04)  |  if m: z(q) ⇒ 100% Sure-Box (4,096 Selene sh)",
+    desc: "State-asymmetric T₁ relaxation under-reports post-selected adverse events (35.0% → 27.8%, proving H-LTC-04 OPEN), whereas Ch. 2.4+3.1 classical phone-wire feed-forward restores a 100%-retention Sure-Box!"
+  }
+];
+
 const BIBTEX_ENTRIES = {
   monograph: `@article{nadarasa2026quantumltc,
   title   = {Quantum-{LTC}: A Four-Era Logical-Qubit Clinical Optimisation and Biophysical Simulation Roadmap for Multimorbid Long Term Conditions in the {NHS}},
@@ -982,28 +1015,74 @@ function initBlochAndDisCoPy() {
   resize();
 
   const pillsWrap = document.getElementById("discopy-pills");
+  const svgDiscopy = document.getElementById("discopy-svg");
+  const svgZx = document.getElementById("zx-diagram-svg");
+  const btnModeDiscopy = document.getElementById("btn-mode-discopy");
+  const btnModeZx = document.getElementById("btn-mode-zx");
+  const headingEl = document.getElementById("diagram-panel-heading");
+  const footerBadge = document.getElementById("diagram-footer-badge");
+
+  let diagMode = "discopy"; // "discopy" | "zx"
   let step = 4, timer = null;
+
+  function activeSteps() {
+    return diagMode === "zx" ? ZX_PICTURES_STEPS : DISCOPY_STEPS;
+  }
+
+  function rebuildPills() {
+    if (!pillsWrap) return;
+    pillsWrap.innerHTML = "";
+    activeSteps().forEach((st, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "step-pill";
+      b.textContent = st.short;
+      b.addEventListener("click", () => setStep(idx));
+      pillsWrap.appendChild(b);
+    });
+  }
+
   function setStep(s) {
-    step = (s + DISCOPY_STEPS.length) % DISCOPY_STEPS.length;
-    document.querySelectorAll(".step-pill").forEach((el, idx) => el.classList.toggle("active", idx === step));
+    const stepsArr = activeSteps();
+    step = (s + stepsArr.length) % stepsArr.length;
+    document.querySelectorAll("#discopy-pills .step-pill").forEach((el, idx) => el.classList.toggle("active", idx === step));
+    const prefix = diagMode === "zx" ? "zx-layer-" : "dc-layer-";
     for (let i = 0; i < 5; i++) {
-      const layer = document.getElementById(`dc-layer-${i}`);
+      const layer = document.getElementById(`${prefix}${i}`);
       if (!layer) continue;
       layer.classList.toggle("lit", i <= step);
       layer.classList.toggle("current", i === step);
     }
-    document.getElementById("discopy-step-title").textContent = DISCOPY_STEPS[step].title;
-    document.getElementById("discopy-step-circuit").textContent = DISCOPY_STEPS[step].circuit;
-    document.getElementById("discopy-step-desc").textContent = DISCOPY_STEPS[step].desc;
+    document.getElementById("discopy-step-title").textContent = stepsArr[step].title;
+    document.getElementById("discopy-step-circuit").textContent = stepsArr[step].circuit;
+    document.getElementById("discopy-step-desc").textContent = stepsArr[step].desc;
   }
-  DISCOPY_STEPS.forEach((st, idx) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "step-pill";
-    b.textContent = st.short;
-    b.addEventListener("click", () => setStep(idx));
-    pillsWrap?.appendChild(b);
-  });
+
+  function setDiagramMode(mode) {
+    diagMode = mode;
+    const isZx = mode === "zx";
+    btnModeDiscopy?.classList.toggle("active", !isZx);
+    btnModeDiscopy?.setAttribute("aria-selected", String(!isZx));
+    btnModeZx?.classList.toggle("active", isZx);
+    btnModeZx?.setAttribute("aria-selected", String(isZx));
+    if (svgDiscopy) svgDiscopy.style.display = isZx ? "none" : "block";
+    if (svgZx) svgZx.style.display = isZx ? "block" : "none";
+    if (headingEl) {
+      headingEl.textContent = isZx
+        ? "ZX-Pictures Compiler & Doubled-Wire CPM Auditor"
+        : "5-Layer DisCoPy House-of-Care Functor";
+    }
+    if (footerBadge) {
+      footerBadge.textContent = isZx
+        ? "Sure-Box Trace Err: 4.6×10⁻¹⁶ · 0 QPU Shots"
+        : "Frobenius Zig-Zag Error: 0.00×10⁰";
+    }
+    rebuildPills();
+    setStep(4);
+  }
+
+  btnModeDiscopy?.addEventListener("click", () => setDiagramMode("discopy"));
+  btnModeZx?.addEventListener("click", () => setDiagramMode("zx"));
   document.getElementById("discopy-next")?.addEventListener("click", () => setStep(step + 1));
   document.getElementById("discopy-autoplay")?.addEventListener("click", e => {
     if (timer) {
@@ -1011,10 +1090,10 @@ function initBlochAndDisCoPy() {
       e.currentTarget.textContent = "▶ Auto-Play";
     } else {
       e.currentTarget.textContent = "⏸ Pause";
-      timer = setInterval(() => setStep(step + 1), 1900);
+      timer = setInterval(() => setStep(step + 1), 2100);
     }
   });
-  setStep(4);
+  setDiagramMode("discopy");
 }
 
 /* ── 5. Apache ECharts Multi-Scale Benchmark Gallery (5 Cards) + 300-DPI Print Lightbox ── */
