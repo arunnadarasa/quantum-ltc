@@ -87,8 +87,9 @@ from quantum_ltc.world_model import (
     simulate_non_markovian_quantum_comb_vs_markov,
 )
 from quantum_ltc.zx_pictures_calculus import run_zx_pictures_cpm_tier0_suite
+from quantum_ltc.ibm_qiskit_skills_bridge import verify_curated_literature_dataset_provenance
 
-HARNESS_VERSION = "1.6.0"
+HARNESS_VERSION = "1.7.0"
 OPEN_CLINICAL_HAZARDS: tuple[str, ...] = (
     "H-LTC-01",
     "H-LTC-02",
@@ -119,6 +120,7 @@ SEALED_EXPERIMENTAL_RECEIPTS: tuple[str, ...] = (
     "clinical_swarmworld_v0_2_real_nhs_receipt.json",
     "tessa_ncl_bipartite_encoding_receipt.json",
     "zx_pictures_cpm_comb_receipt.json",
+    "ibm_heron_sqd_comb_receipt.json",
 )
 
 
@@ -170,6 +172,13 @@ HARNESS_LANES: tuple[HarnessLaneSpec, ...] = (
         tier="tier0-offline",
         title="ZX-Pictures Open-Box 8q HUBO Compiler (52->28 CNOTs) + CPM Comb Causality & H-LTC-04 Maybe-Box Audit",
         classical_floor="SciPy HiGHS McCormick MILP (0L, ~11 ms) + Exact CPM 4^n Superoperator Trace Check (<1e-14)",
+        required_env=(),
+    ),
+    HarnessLaneSpec(
+        lane_id="qiskit-curation-attestation-audit",
+        tier="tier0-offline",
+        title="Antigravity [0,1] PDF Bounding-Box Literature Curation (140 boxes) + IBM Heron ibm_fez Receipt #21 Attestation",
+        classical_floor="Exact 0L PySCF Singlet FCI (-1940.1381 / -2040.5874 Ha) + Uniform-Random SQD Control + Prop. 1 Floor",
         required_env=(),
     ),
     HarnessLaneSpec(
@@ -276,6 +285,14 @@ HARNESS_LANES: tuple[HarnessLaneSpec, ...] = (
         required_env=("MOTH_API_KEY",),
         script_relpath="experiments/run_tessa_ncl_bipartite_benchmark.py",
     ),
+    HarnessLaneSpec(
+        lane_id="cloud-ibm-heron-qpu",
+        tier="tier2-quantum-cloud",
+        title="Live 156q IBM Heron r2 (ibm_fez, <=15s Cap) + Qiskit/skills 20q LUCJ->SQD, Tessa, xslow Comb & OBP",
+        classical_floor="Exact 0L PySCF Singlet FCI + Uniform-Random SQD Control + Proposition 1 + 256x256 Comb Floor",
+        required_env=("IBM_API_KEY",),
+        script_relpath="experiments/run_ibm_heron_qiskit_skills_benchmark.py",
+    ),
 )
 
 
@@ -356,10 +373,36 @@ def audit_receipt_payload(
             if isinstance(sub, Mapping):
                 blocks.append(sub)
 
+        is_physical_qpu = str(payload.get("execution_tier", "")).strip() == "physical_qpu"
+        if is_physical_qpu:
+            att = payload.get("hardware_execution_attestation")
+            if not isinstance(att, Mapping):
+                errors.append(f"{label}: physical_qpu receipt missing hardware_execution_attestation")
+            else:
+                job_ids = att.get("ibm_job_ids")
+                if not isinstance(job_ids, Sequence) or isinstance(job_ids, (str, bytes)) or len(job_ids) == 0:
+                    errors.append(f"{label}: physical_qpu receipt missing verifiable ibm_job_ids")
+                bname = str(att.get("backend_name", ""))
+                if not bname.startswith("ibm_"):
+                    errors.append(f"{label}: invalid physical_qpu backend_name={bname!r}")
+                qpu_s = float(att.get("qpu_seconds_billed", -1.0))
+                if not (0.0 < qpu_s <= 20.0):
+                    errors.append(f"{label}: qpu_seconds_billed={qpu_s} outside (0, 20.0] budget gate")
+                if att.get("quantum_speedup_claimed") is not False:
+                    errors.append(f"{label}: quantum_speedup_claimed must be False")
+                if att.get("raw_vs_mitigated_disclosed") is not True:
+                    errors.append(f"{label}: raw_vs_mitigated_disclosed must be True")
+            if not str(payload.get("classical_floor_baseline", "")).strip():
+                errors.append(f"{label}: physical_qpu receipt missing classical_floor_baseline")
+
         for blk in blocks:
             for qpu_key in ("physical_hardware_shots", "physical_qpu_shots"):
-                if qpu_key in blk and int(blk[qpu_key]) != 0:
-                    errors.append(f"{label}: epistemic violation {qpu_key}={blk[qpu_key]} (must be 0)")
+                if qpu_key in blk:
+                    if is_physical_qpu:
+                        if int(blk[qpu_key]) <= 0:
+                            errors.append(f"{label}: physical_qpu receipt must record {qpu_key} > 0")
+                    elif int(blk[qpu_key]) != 0:
+                        errors.append(f"{label}: epistemic violation {qpu_key}={blk[qpu_key]} (must be 0)")
             for wet_key in ("wet_lab_experiments_performed", "wet_lab_specimens"):
                 if wet_key in blk and int(blk[wet_key]) != 0:
                     errors.append(f"{label}: epistemic violation {wet_key}={blk[wet_key]} (must be 0)")
@@ -582,6 +625,12 @@ def verify_repository(
                 "sha256": hashlib.sha256(b).hexdigest(),
             }
 
+    # Curated Literature [0, 1] PDF Bounding-Box Provenance Audit
+    curation_path = root / "data" / "curated_qltc_literature_benchmarks.json"
+    curation_summary = verify_curated_literature_dataset_provenance(curation_path)
+    if not curation_summary["passed"]:
+        errors.extend(curation_summary["errors"])
+
     return {
         "harness_version": HARNESS_VERSION,
         "passed": len(errors) == 0,
@@ -592,6 +641,7 @@ def verify_repository(
         "fcidump_gzip_files_verified": fcidump_checked,
         "knowledge_graph": kg_summary,
         "bibliography": bib_summary,
+        "curated_literature_dataset": curation_summary,
         "real_ncl_32pcn_snapshot": ncl_summary,
         "pdfs": pdf_summaries,
         "errors": errors,
@@ -1509,7 +1559,7 @@ def _run_tier0_lane(lane_id: str, repo_root: Path) -> dict[str, Any]:
     if lane_id == "zx-cpm-comb-audit":
         zx_res = run_zx_pictures_cpm_tier0_suite()
         hubo = zx_res["ncl_8q_hubo_phase_gadget_compiler"]
-        hltc04 = zx_res["cpm_comb_causality_and_hltc04"]["maybe_box_hltc04_postselection_audit"]
+        hltc04 = zx_res["cpm_comb_causality_and_hltc04"]["maybe_box_hltc04_maybe_box"] if "maybe_box_hltc04_maybe_box" in zx_res["cpm_comb_causality_and_hltc04"] else zx_res["cpm_comb_causality_and_hltc04"]["maybe_box_hltc04_postselection_audit"]
         return {
             "lane_id": lane_id,
             "tier": "tier0-offline",
@@ -1520,6 +1570,44 @@ def _run_tier0_lane(lane_id: str, repo_root: Path) -> dict[str, Any]:
                 "hubo_unitary_err": round(float(hubo["unitary_op_norm_error_lvl0_vs_lvl2"]), 16),
                 "highs_0L_energy": hubo["classical_0L_highs_mccormick_milp_floor"]["ground_energy"],
                 "hltc04_t1_bias_pp": hltc04["t1_underestimation_bias_pp"],
+            },
+            "elapsed_seconds": round(time.perf_counter() - t0, 3),
+        }
+
+    if lane_id == "qiskit-curation-attestation-audit":
+        cur = verify_curated_literature_dataset_provenance(
+            repo_root / "data" / "curated_qltc_literature_benchmarks.json"
+        )
+        r21_path = repo_root / "results" / "ibm_heron_sqd_comb_receipt.json"
+        r21 = json.loads(r21_path.read_text(encoding="utf-8"))
+        r21_audit = audit_receipt_payload(r21, label="ibm_heron_sqd_comb_receipt.json", strict_epistemic=True)
+        att = r21["hardware_execution_attestation"]
+        cyp_sqd = r21["opencyp_20q_lucj_sqd_benchmarks"]["cyp3a4_1tqn_cas10e10o"]
+        ace_sqd = r21["opencyp_20q_lucj_sqd_benchmarks"]["ace_1o86_cas12e10o"]
+        tessa_hw = r21["tessa_9q_32pcn_real_vs_fake_fez"]["ibm_fez_z_payload"]
+        comb_hw = r21["cqwm_8q_comb_and_xslow_non_markovian_audit"]
+        passed = (
+            cur["passed"]
+            and cur["verified_cell_boxes"] >= 140
+            and r21_audit["passed"]
+            and att["backend_name"] == "ibm_fez"
+            and 0.0 < float(att["qpu_seconds_billed"]) <= 15.0
+            and float(cyp_sqd["ibm_fez_lucj_sqd_abs_err_mha"]) < 1.6
+            and float(ace_sqd["ibm_fez_lucj_sqd_abs_err_mha"]) < 0.1
+            and float(tessa_hw["drr_mean_std_mae_normalized"]) < float(tessa_hw["raw_mae_normalized"])
+            and float(comb_hw["ibm_fez_non_markovian_echo_separation"]) > 0.25
+        )
+        return {
+            "lane_id": lane_id,
+            "tier": "tier0-offline",
+            "passed": passed,
+            "metrics": {
+                "curated_pdf_boxes_verified": cur["verified_cell_boxes"],
+                "ibm_fez_job_id": att["ibm_job_ids"][0],
+                "qpu_seconds_billed": att["qpu_seconds_billed"],
+                "cyp3a4_1tqn_sqd_err_mha": cyp_sqd["ibm_fez_lucj_sqd_abs_err_mha"],
+                "tessa_ibm_fez_drr_mae": tessa_hw["drr_mean_std_mae_normalized"],
+                "comb_echo_separation": comb_hw["ibm_fez_non_markovian_echo_separation"],
             },
             "elapsed_seconds": round(time.perf_counter() - t0, 3),
         }

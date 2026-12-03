@@ -29,7 +29,7 @@ jobs:
           uv venv .venv
           uv pip install --python .venv/bin/python "numpy>=1.26" "scipy>=1.13" "dilithium-py>=1.2" "networkx>=3.2"
 
-      - name: Verify 21 provenance artifacts, ML-DSA-65 envelopes, 15 FCIDUMPs, 77-node KG, 32-PCN UK OGL v3.0 twin & 3 PDFs
+      - name: Verify 22 provenance artifacts, ML-DSA-65 envelopes, 15 FCIDUMPs, 78-node KG, 32-PCN UK OGL v3.0 twin & 3 PDFs
         run: |
           .venv/bin/python - <<'PY'
           import base64, hashlib, json
@@ -40,7 +40,7 @@ jobs:
           root = Path(".")
           data = json.loads((root / "assets" / "data.json").read_text())
           prov = data["receipts_summary"]
-          assert len(prov) >= 21, f"Expected >=21 provenance entries, got {len(prov)}"
+          assert len(prov) >= 22, f"Expected >=22 provenance entries, got {len(prov)}"
 
           verified_receipts = 0
           verified_pqc = 0
@@ -74,12 +74,19 @@ jobs:
                       )
                   verified_pqc += 1
 
+              is_phys = str(obj.get("execution_tier", "")) == "physical_qpu"
               for k in ("epistemic_demarcation", "epistemic_governance", "data_governance_and_attribution"):
                   blk = obj.get(k)
                   if isinstance(blk, dict):
                       for qk in ("physical_hardware_shots", "physical_qpu_shots"):
                           if qk in blk:
-                              assert int(blk[qk]) == 0
+                              if is_phys:
+                                  att = obj["hardware_execution_attestation"]
+                                  assert int(blk[qk]) > 0 and len(att["ibm_job_ids"]) >= 1
+                                  assert 0.0 < float(att["qpu_seconds_billed"]) <= 20.0
+                                  assert att["quantum_speedup_claimed"] is False
+                              else:
+                                  assert int(blk[qk]) == 0
                       if "phi_present" in blk:
                           assert blk["phi_present"] is False
 
@@ -93,14 +100,19 @@ jobs:
           assert len(twin["pcns"]) == 32 and twin["total_registered_patients"] == 1810301
           assert twin["phi_present"] is False and "Open Government Licence v3.0" in json.dumps(twin)
 
-          # 77-Node / 244-Triple Connected KG
+          # Curated [0,1] PDF Bounding-Box Literature Dataset
+          curated = json.loads((root / "receipts" / "curated_qltc_literature_benchmarks.json").read_text())
+          assert len(curated) == 20
+          assert all("provenance" in r and "fields" in r["provenance"] for r in curated)
+
+          # 78-Node / 252-Triple Connected KG
           kg = json.loads((root / "receipts" / "quantum_ltc_knowledge_graph.json").read_text())
           g = nx.Graph()
           for n in kg["nodes"]:
               g.add_node(n["id"])
           for e in kg["edges"]:
               g.add_edge(e["source"], e["target"])
-          assert len(kg["nodes"]) == 77 and len(kg["edges"]) == 244
+          assert len(kg["nodes"]) == 78 and len(kg["edges"]) == 252
           assert nx.number_connected_components(g) == 1
 
           # 15 OpenCYP-FTQC v1.2 FCIDUMPs + 3 Compiled Samskrift PDFs
@@ -110,7 +122,7 @@ jobs:
               pdf_path = root / "downloads" / pdf_name
               assert pdf_path.exists() and pdf_path.stat().st_size > 500_000, f"Missing/empty PDF {pdf_path}"
 
-          print(f"[qltc-portal-ci] PASS — {verified_receipts} SHA-256 receipts, {verified_pqc} ML-DSA-65 envelopes, 15 FCIDUMPs, 77-node KG, 32-PCN UK OGL v3.0 twin & 3 PDFs verified.")
+          print(f"[qltc-portal-ci] PASS — {verified_receipts} SHA-256 receipts, {verified_pqc} ML-DSA-65 envelopes, 15 FCIDUMPs, 78-node KG, 20 curated [0,1]-box records, 32-PCN UK OGL v3.0 twin & 3 PDFs verified.")
           PY
 
       - name: Verify External Benchmark Submissions & Pull Request Gate (8-seed replay + AST sandbox + ML-DSA-65)

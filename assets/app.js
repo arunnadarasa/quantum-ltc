@@ -3400,6 +3400,127 @@ function initChartsAndLightbox() {
       charts.push(cTessa);
     }
 
+    // Chart 15 (Full-Width · Fig. 19): Live 156q IBM Heron (ibm_fez) + Qiskit/skills SQD, Tessa & xslow Comb
+    const elHeron = document.getElementById("echart-ibm-heron");
+    if (elHeron && PORTAL_DATA.ibm_heron_sqd) {
+      const cHeron = window.echarts.init(elHeron);
+      const ih = PORTAL_DATA.ibm_heron_sqd;
+
+      function renderHeronTab(tab) {
+        if (tab === "tessa") {
+          cHeron.setOption({
+            backgroundColor: "transparent",
+            tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+            legend: { top: 6, textStyle: { color: "#d8f3ee", fontSize: 11 } },
+            grid: { left: 60, right: 60, top: 44, bottom: 52 },
+            xAxis: { type: "category", data: ih.tessa_bars.map(b => b.label), ...baseAxis },
+            yAxis: [
+              { type: "value", ...baseAxis, name: "Normalized 32-PCN MAE", nameTextStyle: { color: "#38d6c4", fontSize: 10.5 } },
+              { type: "value", min: 0.85, max: 1.01, ...baseAxis, name: "Pearson r", nameTextStyle: { color: "#f4ae42", fontSize: 10.5 } }
+            ],
+            series: [
+              {
+                name: "32-PCN Normalized MAE",
+                type: "bar",
+                barWidth: "42%",
+                data: ih.tessa_bars.map((b, i) => ({
+                  value: b.mae,
+                  itemStyle: { color: ["#34d399", "#94a3b8", "#64748b", "#f06a3b", "#38d6c4"][i % 5], borderRadius: [4, 4, 0, 0] }
+                })),
+                label: { show: true, position: "top", color: "#e6fbf7", fontSize: 10 }
+              },
+              {
+                name: "Pearson Correlation r",
+                type: "line",
+                yAxisIndex: 1,
+                data: ih.tessa_bars.map(b => b.r),
+                symbolSize: 8,
+                lineStyle: { color: "#f4ae42", width: 2.4 },
+                itemStyle: { color: "#f4ae42" }
+              }
+            ]
+          }, true);
+        } else if (tab === "comb") {
+          cHeron.setOption({
+            backgroundColor: "transparent",
+            tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+            grid: { left: 60, right: 28, top: 36, bottom: 54 },
+            xAxis: { type: "category", data: ih.comb_bars.map(b => `${b.label}\n(${b.kept_pct}% kept)`), ...baseAxis },
+            yAxis: {
+              type: "value",
+              min: 0,
+              max: 0.40,
+              ...baseAxis,
+              name: "Bath Echo Leak P(q4 = 1) [Ideal Coherent = 0.0]",
+              nameTextStyle: { color: "#38d6c4", fontSize: 10.5 }
+            },
+            series: [
+              {
+                name: "Bath Echo Leak P(q4 = 1)",
+                type: "bar",
+                barWidth: "44%",
+                data: ih.comb_bars.map((b, i) => ({
+                  value: b.echo,
+                  itemStyle: { color: ["#34d399", "#60a5fa", "#38d6c4", "#a78bfa", "#c084fc", "#ef4444"][i % 6], borderRadius: [4, 4, 0, 0] }
+                })),
+                label: { show: true, position: "top", color: "#e6fbf7", fontSize: 10 }
+              }
+            ]
+          }, true);
+        } else {
+          cHeron.setOption({
+            backgroundColor: "transparent",
+            tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+            legend: { top: 6, textStyle: { color: "#d8f3ee", fontSize: 11 } },
+            grid: { left: 62, right: 28, top: 44, bottom: 50 },
+            xAxis: { type: "category", data: ih.sqd_bars.map(b => b.label), ...baseAxis },
+            yAxis: {
+              type: "log",
+              logBase: 10,
+              min: 0.002,
+              max: 120,
+              ...baseAxis,
+              name: "|E - E_FCI(0L)| (mHa, log scale)",
+              nameTextStyle: { color: "#38d6c4", fontSize: 10.5 }
+            },
+            series: [
+              {
+                name: "CYP3A4 1TQN CLR-MIC CAS(10e,10o)",
+                type: "bar",
+                barGap: "12%",
+                barWidth: "28%",
+                data: ih.sqd_bars.map(b => b.cyp_mha),
+                itemStyle: { color: "#f06a3b", borderRadius: [4, 4, 0, 0] },
+                label: { show: true, position: "top", color: "#ff9a76", fontSize: 9.5 },
+                markLine: {
+                  silent: true,
+                  data: [{ yAxis: 1.5936, lineStyle: { color: "#34d399", type: "dashed", width: 1.5 }, label: { formatter: "Chemical Accuracy (1.6 mHa)", color: "#34d399", fontSize: 9.5 } }]
+                }
+              },
+              {
+                name: "ACE 1O86 Zn2+ CAS(12e,10o) [0L Control]",
+                type: "bar",
+                barWidth: "28%",
+                data: ih.sqd_bars.map(b => b.ace_mha),
+                itemStyle: { color: "#60a5fa", borderRadius: [4, 4, 0, 0] },
+                label: { show: true, position: "top", color: "#93c5fd", fontSize: 9.5 }
+              }
+            ]
+          }, true);
+        }
+      }
+      renderHeronTab("sqd");
+      document.querySelectorAll("[data-heron-tab]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          document.querySelectorAll("[data-heron-tab]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderHeronTab(btn.dataset.heronTab);
+        });
+      });
+      charts.push(cHeron);
+    }
+
     window.addEventListener("resize", () => charts.forEach(c => c.resize()));
   }
 

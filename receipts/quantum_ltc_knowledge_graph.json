@@ -13,19 +13,21 @@
   ],
   "demarcation": {
     "phi_present": false,
-    "physical_hardware_shots": 0,
+    "emulator_receipts_1_to_20_physical_shots": 0,
+    "physical_hardware_shots": 32768,
+    "physical_qpu_receipt": "ibm_heron_sqd_comb_receipt.json (ibm_fez Job dc8bqk9h8vic73c8vu3g, 11.0s / 600s)",
     "wet_lab_specimens": 0,
     "open_dcb0129_hazards": 6,
     "open_dcb0160_deployment_hazards": 6,
     "closed_hazards_claimed": 0
   },
   "graph_statistics": {
-    "total_nodes": 77,
-    "total_edges": 244,
+    "total_nodes": 78,
+    "total_edges": 252,
     "entity_types_count": 8,
-    "predicate_types_count": 121,
+    "predicate_types_count": 128,
     "connected_components": 1,
-    "mean_total_degree": 6.338,
+    "mean_total_degree": 6.462,
     "nodes_by_entity_type": {
       "NCL_LTC_Condition": 9,
       "HouseOfCare_Stage": 5,
@@ -33,7 +35,7 @@
       "Intervention": 6,
       "Quantum_Primitive": 10,
       "Logical_Era": 4,
-      "Platform_Receipt": 22,
+      "Platform_Receipt": 23,
       "DCB0129_Hazard": 6
     },
     "edges_by_predicate": {
@@ -67,7 +69,7 @@
       "SCALES_TO_144L_THC_QPE": 1,
       "ANCHORS_DDI_INACTIVATION_IN": 1,
       "PARAMETERISES_DDI_AUCR_VIA": 1,
-      "GOVERNS_CLINICAL_RISK_OF": 21,
+      "GOVERNS_CLINICAL_RISK_OF": 22,
       "AUDITS_DEMARCATION_OF": 2,
       "ARCHIVED_AS_FCIDUMP_IN": 4,
       "VALIDATES_CLASSICAL_CONTROL_IN": 2,
@@ -132,6 +134,13 @@
       "PROVES_HOPF_MULTIPLEXER_EQUIVALENCE_OF": 1,
       "EXTENDED_WITH_ZX_AND_CPM_IN": 1,
       "AUDITS_POSTSELECTION_DISTORTION_IN": 1,
+      "BENCHMARKED_ON_HERON_SQD_IN": 1,
+      "SAMPLED_ON_PHYSICAL_QPU_IN": 1,
+      "VERIFIED_AS_0L_CONTROL_IN": 1,
+      "VALIDATED_ON_REAL_IBM_FEZ_IN": 1,
+      "TESTED_WITH_XSLOW_CHECKS_IN": 1,
+      "EXECUTED_IF_ELSE_SURE_BOX_ON": 1,
+      "BRIDGES_SQD_TO_FTQC_IN": 1,
       "COORDINATES_CATALYTIC_ZN2": 1,
       "INHIBITS_TARGET": 2,
       "SYNERGISES_METABOLICALLY": 1,
@@ -164,70 +173,70 @@
         "id": "plat_cqwm_v0_3_depot_8q_comb",
         "label": "CQWM v0.3: Hepatocyte-Depot Closure & 8q Helios Comb",
         "entity_type": "Platform_Receipt",
-        "pagerank": 0.038423,
+        "pagerank": 0.038849,
+        "total_degree": 14
+      },
+      {
+        "id": "plat_opencyp_v1_1_thc",
+        "label": "OpenCYP-FTQC v1.1: 13 FCIDUMPs + Empirical THC",
+        "entity_type": "Platform_Receipt",
+        "pagerank": 0.031191,
         "total_degree": 13
       },
       {
         "id": "plat_clinical_swarmworld_v0_2",
         "label": "Clinical SwarmWorld v0.2: Real 32-PCN NCL Twin & Goodhart Verification",
         "entity_type": "Platform_Receipt",
-        "pagerank": 0.032426,
+        "pagerank": 0.029397,
         "total_degree": 10
       },
       {
-        "id": "plat_opencyp_v1_1_thc",
-        "label": "OpenCYP-FTQC v1.1: 13 FCIDUMPs + Empirical THC",
+        "id": "plat_ibm_heron_qiskit_sqd",
+        "label": "IBM Heron r2 (ibm_fez 156q) + Qiskit/skills SQD, xslow & Antigravity Curation",
         "entity_type": "Platform_Receipt",
-        "pagerank": 0.029638,
-        "total_degree": 12
-      },
-      {
-        "id": "plat_cqwm_v0_1",
-        "label": "Clinical Quantum World Model (CQWM v0.1)",
-        "entity_type": "Platform_Receipt",
-        "pagerank": 0.027769,
-        "total_degree": 14
+        "pagerank": 0.029011,
+        "total_degree": 8
       },
       {
         "id": "plat_moth_tessa_bipartite",
         "label": "Moth Quantum Tessa API & Bipartite 32-PCN Loader",
         "entity_type": "Platform_Receipt",
-        "pagerank": 0.027606,
-        "total_degree": 9
+        "pagerank": 0.028668,
+        "total_degree": 10
       },
       {
         "id": "prim_x03",
         "label": "Atlas X03: Quantum subspace and Krylov diagonalisatio",
         "entity_type": "Quantum_Primitive",
-        "pagerank": 0.024574,
-        "total_degree": 10
+        "pagerank": 0.026479,
+        "total_degree": 11
+      },
+      {
+        "id": "plat_cqwm_v0_1",
+        "label": "Clinical Quantum World Model (CQWM v0.1)",
+        "entity_type": "Platform_Receipt",
+        "pagerank": 0.026181,
+        "total_degree": 14
+      },
+      {
+        "id": "plat_zx_pictures_cpm",
+        "label": "ZX-Pictures Open-Box Compiler & CPM Comb Causality",
+        "entity_type": "Platform_Receipt",
+        "pagerank": 0.024019,
+        "total_degree": 9
       },
       {
         "id": "plat_opencyp_v1_2_faers_val",
         "label": "OpenCYP-FTQC v1.2 (2.94M Dets) & Human/FAERS Validation",
         "entity_type": "Platform_Receipt",
-        "pagerank": 0.023741,
+        "pagerank": 0.022084,
         "total_degree": 10
       },
       {
         "id": "plat_clinical_swarmworld_v0_1",
         "label": "Clinical SwarmWorld v0.1: Stigmergic PCN Evolution & Shock Assay",
         "entity_type": "Platform_Receipt",
-        "pagerank": 0.023375,
-        "total_degree": 9
-      },
-      {
-        "id": "plat_zx_pictures_cpm",
-        "label": "ZX-Pictures Open-Box Compiler & CPM Comb Causality",
-        "entity_type": "Platform_Receipt",
-        "pagerank": 0.022635,
-        "total_degree": 8
-      },
-      {
-        "id": "era_ii",
-        "label": "Era II: [[8,3,2]] Error-Detected (3\u201324L)",
-        "entity_type": "Logical_Era",
-        "pagerank": 0.021848,
+        "pagerank": 0.021672,
         "total_degree": 9
       }
     ]
@@ -293,7 +302,7 @@
       "in_degree": 0,
       "out_degree": 10,
       "total_degree": 10,
-      "pagerank": 0.011127
+      "pagerank": 0.01068
     },
     {
       "id": "ltc_af",
@@ -311,7 +320,7 @@
       "in_degree": 0,
       "out_degree": 6,
       "total_degree": 6,
-      "pagerank": 0.006629
+      "pagerank": 0.006422
     },
     {
       "id": "ltc_htn",
@@ -329,7 +338,7 @@
       "in_degree": 0,
       "out_degree": 9,
       "total_degree": 9,
-      "pagerank": 0.012759
+      "pagerank": 0.012078
     },
     {
       "id": "ltc_t2d",
@@ -346,7 +355,7 @@
       "in_degree": 0,
       "out_degree": 8,
       "total_degree": 8,
-      "pagerank": 0.011181
+      "pagerank": 0.010447
     },
     {
       "id": "ltc_t1d",
@@ -363,7 +372,7 @@
       "in_degree": 0,
       "out_degree": 5,
       "total_degree": 5,
-      "pagerank": 0.006138
+      "pagerank": 0.005936
     },
     {
       "id": "ltc_ckd",
@@ -381,7 +390,7 @@
       "in_degree": 0,
       "out_degree": 11,
       "total_degree": 11,
-      "pagerank": 0.015346
+      "pagerank": 0.014432
     },
     {
       "id": "ltc_masld",
@@ -399,7 +408,7 @@
       "in_degree": 0,
       "out_degree": 7,
       "total_degree": 7,
-      "pagerank": 0.011297
+      "pagerank": 0.010941
     },
     {
       "id": "ltc_copd",
@@ -416,7 +425,7 @@
       "in_degree": 0,
       "out_degree": 12,
       "total_degree": 12,
-      "pagerank": 0.019457
+      "pagerank": 0.018237
     },
     {
       "id": "ltc_asthma",
@@ -434,7 +443,7 @@
       "in_degree": 1,
       "out_degree": 9,
       "total_degree": 10,
-      "pagerank": 0.014083
+      "pagerank": 0.013403
     },
     {
       "id": "stage_call_recall",
@@ -452,7 +461,7 @@
       "in_degree": 10,
       "out_degree": 3,
       "total_degree": 13,
-      "pagerank": 0.016983
+      "pagerank": 0.016184
     },
     {
       "id": "stage_1_check_test",
@@ -470,7 +479,7 @@
       "in_degree": 11,
       "out_degree": 3,
       "total_degree": 14,
-      "pagerank": 0.020619
+      "pagerank": 0.019809
     },
     {
       "id": "stage_2_mdt_review",
@@ -488,7 +497,7 @@
       "in_degree": 5,
       "out_degree": 3,
       "total_degree": 8,
-      "pagerank": 0.011825
+      "pagerank": 0.0114
     },
     {
       "id": "stage_3_pcsp",
@@ -506,7 +515,7 @@
       "in_degree": 5,
       "out_degree": 2,
       "total_degree": 7,
-      "pagerank": 0.013846
+      "pagerank": 0.013344
     },
     {
       "id": "stage_4_continuity",
@@ -524,7 +533,7 @@
       "in_degree": 2,
       "out_degree": 2,
       "total_degree": 4,
-      "pagerank": 0.008638
+      "pagerank": 0.008317
     },
     {
       "id": "mol_ace",
@@ -542,7 +551,7 @@
       "in_degree": 5,
       "out_degree": 1,
       "total_degree": 6,
-      "pagerank": 0.009495
+      "pagerank": 0.009183
     },
     {
       "id": "mol_pdb_1o86",
@@ -559,9 +568,9 @@
         "era_iii_cas": "CAS(36e,26o) -> 52 data + 12 ancilla = 64L"
       },
       "in_degree": 2,
-      "out_degree": 4,
-      "total_degree": 6,
-      "pagerank": 0.01321
+      "out_degree": 5,
+      "total_degree": 7,
+      "pagerank": 0.015657
     },
     {
       "id": "mol_slc5a2",
@@ -579,7 +588,7 @@
       "in_degree": 4,
       "out_degree": 1,
       "total_degree": 5,
-      "pagerank": 0.008257
+      "pagerank": 0.007938
     },
     {
       "id": "mol_glp1r",
@@ -597,7 +606,7 @@
       "in_degree": 3,
       "out_degree": 0,
       "total_degree": 3,
-      "pagerank": 0.006395
+      "pagerank": 0.00617
     },
     {
       "id": "mol_adrb2",
@@ -614,7 +623,7 @@
       "in_degree": 3,
       "out_degree": 0,
       "total_degree": 3,
-      "pagerank": 0.00584
+      "pagerank": 0.005622
     },
     {
       "id": "mol_il6",
@@ -632,7 +641,7 @@
       "in_degree": 4,
       "out_degree": 1,
       "total_degree": 5,
-      "pagerank": 0.007445
+      "pagerank": 0.007206
     },
     {
       "id": "mol_angii_1n9v",
@@ -650,7 +659,7 @@
       "in_degree": 1,
       "out_degree": 2,
       "total_degree": 3,
-      "pagerank": 0.005118
+      "pagerank": 0.004969
     },
     {
       "id": "mol_pnpla3",
@@ -667,7 +676,7 @@
       "in_degree": 1,
       "out_degree": 0,
       "total_degree": 1,
-      "pagerank": 0.003302
+      "pagerank": 0.003235
     },
     {
       "id": "mol_cyp3a4",
@@ -683,9 +692,9 @@
         "locus": "chr7:99756966-99784184"
       },
       "in_degree": 5,
-      "out_degree": 5,
-      "total_degree": 10,
-      "pagerank": 0.015348
+      "out_degree": 6,
+      "total_degree": 11,
+      "pagerank": 0.017565
     },
     {
       "id": "mol_pdb_1tqn",
@@ -704,7 +713,7 @@
       "in_degree": 1,
       "out_degree": 5,
       "total_degree": 6,
-      "pagerank": 0.011474
+      "pagerank": 0.010738
     },
     {
       "id": "mol_pdb_5te8",
@@ -723,7 +732,7 @@
       "in_degree": 1,
       "out_degree": 6,
       "total_degree": 7,
-      "pagerank": 0.013753
+      "pagerank": 0.013081
     },
     {
       "id": "mol_pdb_3nxu",
@@ -742,7 +751,7 @@
       "in_degree": 1,
       "out_degree": 4,
       "total_degree": 5,
-      "pagerank": 0.011464
+      "pagerank": 0.010774
     },
     {
       "id": "mol_pdb_4wnu",
@@ -762,7 +771,7 @@
       "in_degree": 2,
       "out_degree": 3,
       "total_degree": 5,
-      "pagerank": 0.009059
+      "pagerank": 0.008589
     },
     {
       "id": "mol_pdb_1r9o",
@@ -782,7 +791,7 @@
       "in_degree": 3,
       "out_degree": 3,
       "total_degree": 6,
-      "pagerank": 0.010379
+      "pagerank": 0.009832
     },
     {
       "id": "mol_muc5b",
@@ -801,7 +810,7 @@
       "in_degree": 1,
       "out_degree": 1,
       "total_degree": 2,
-      "pagerank": 0.006496
+      "pagerank": 0.006275
     },
     {
       "id": "tx_acei_lisinopril",
@@ -819,7 +828,7 @@
       "in_degree": 2,
       "out_degree": 3,
       "total_degree": 5,
-      "pagerank": 0.008075
+      "pagerank": 0.007856
     },
     {
       "id": "tx_sglt2i",
@@ -837,7 +846,7 @@
       "in_degree": 2,
       "out_degree": 3,
       "total_degree": 5,
-      "pagerank": 0.008483
+      "pagerank": 0.008127
     },
     {
       "id": "tx_mart_dpi",
@@ -855,7 +864,7 @@
       "in_degree": 1,
       "out_degree": 5,
       "total_degree": 6,
-      "pagerank": 0.00874
+      "pagerank": 0.008403
     },
     {
       "id": "tx_pharmacist_smr",
@@ -873,7 +882,7 @@
       "in_degree": 1,
       "out_degree": 8,
       "total_degree": 9,
-      "pagerank": 0.012355
+      "pagerank": 0.011827
     },
     {
       "id": "tx_home_bp",
@@ -891,7 +900,7 @@
       "in_degree": 0,
       "out_degree": 1,
       "total_degree": 1,
-      "pagerank": 0.002565
+      "pagerank": 0.002523
     },
     {
       "id": "tx_vcse_sp",
@@ -909,7 +918,7 @@
       "in_degree": 1,
       "out_degree": 1,
       "total_degree": 2,
-      "pagerank": 0.005727
+      "pagerank": 0.005595
     },
     {
       "id": "prim_p08",
@@ -927,7 +936,7 @@
       "in_degree": 1,
       "out_degree": 2,
       "total_degree": 3,
-      "pagerank": 0.006797
+      "pagerank": 0.006501
     },
     {
       "id": "prim_a01d",
@@ -945,7 +954,7 @@
       "in_degree": 4,
       "out_degree": 3,
       "total_degree": 7,
-      "pagerank": 0.014604
+      "pagerank": 0.013806
     },
     {
       "id": "prim_p09",
@@ -963,7 +972,7 @@
       "in_degree": 1,
       "out_degree": 3,
       "total_degree": 4,
-      "pagerank": 0.011848
+      "pagerank": 0.010953
     },
     {
       "id": "prim_p13",
@@ -981,7 +990,7 @@
       "in_degree": 1,
       "out_degree": 2,
       "total_degree": 3,
-      "pagerank": 0.006311
+      "pagerank": 0.006076
     },
     {
       "id": "prim_p20",
@@ -999,7 +1008,7 @@
       "in_degree": 1,
       "out_degree": 6,
       "total_degree": 7,
-      "pagerank": 0.011614
+      "pagerank": 0.010788
     },
     {
       "id": "prim_a01g",
@@ -1017,7 +1026,7 @@
       "in_degree": 1,
       "out_degree": 3,
       "total_degree": 4,
-      "pagerank": 0.009668
+      "pagerank": 0.009346
     },
     {
       "id": "prim_a01h",
@@ -1035,7 +1044,7 @@
       "in_degree": 1,
       "out_degree": 2,
       "total_degree": 3,
-      "pagerank": 0.008546
+      "pagerank": 0.008299
     },
     {
       "id": "prim_p22",
@@ -1053,7 +1062,7 @@
       "in_degree": 2,
       "out_degree": 3,
       "total_degree": 5,
-      "pagerank": 0.014049
+      "pagerank": 0.013575
     },
     {
       "id": "prim_x03",
@@ -1069,9 +1078,9 @@
         "defining_paper": "McClean, Schwartz, Carter, de Jong (2017)"
       },
       "in_degree": 5,
-      "out_degree": 5,
-      "total_degree": 10,
-      "pagerank": 0.024574
+      "out_degree": 6,
+      "total_degree": 11,
+      "pagerank": 0.026479
     },
     {
       "id": "prim_p04",
@@ -1089,7 +1098,7 @@
       "in_degree": 1,
       "out_degree": 2,
       "total_degree": 3,
-      "pagerank": 0.009647
+      "pagerank": 0.00936
     },
     {
       "id": "era_i",
@@ -1108,7 +1117,7 @@
       "in_degree": 3,
       "out_degree": 2,
       "total_degree": 5,
-      "pagerank": 0.013408
+      "pagerank": 0.012435
     },
     {
       "id": "era_ii",
@@ -1127,7 +1136,7 @@
       "in_degree": 5,
       "out_degree": 4,
       "total_degree": 9,
-      "pagerank": 0.021848
+      "pagerank": 0.020435
     },
     {
       "id": "era_iii",
@@ -1146,7 +1155,7 @@
       "in_degree": 4,
       "out_degree": 2,
       "total_degree": 6,
-      "pagerank": 0.016669
+      "pagerank": 0.015781
     },
     {
       "id": "era_iv",
@@ -1165,7 +1174,7 @@
       "in_degree": 5,
       "out_degree": 2,
       "total_degree": 7,
-      "pagerank": 0.018781
+      "pagerank": 0.017936
     },
     {
       "id": "plat_nexus_helios",
@@ -1184,7 +1193,7 @@
       "in_degree": 3,
       "out_degree": 2,
       "total_degree": 5,
-      "pagerank": 0.011833
+      "pagerank": 0.011165
     },
     {
       "id": "plat_haiqu",
@@ -1203,7 +1212,7 @@
       "in_degree": 3,
       "out_degree": 0,
       "total_degree": 3,
-      "pagerank": 0.012069
+      "pagerank": 0.011132
     },
     {
       "id": "plat_jij_highs",
@@ -1222,7 +1231,7 @@
       "in_degree": 1,
       "out_degree": 2,
       "total_degree": 3,
-      "pagerank": 0.009045
+      "pagerank": 0.00852
     },
     {
       "id": "plat_hqs_qprotsim",
@@ -1241,7 +1250,7 @@
       "in_degree": 2,
       "out_degree": 0,
       "total_degree": 2,
-      "pagerank": 0.008451
+      "pagerank": 0.008222
     },
     {
       "id": "plat_multiomics",
@@ -1260,7 +1269,7 @@
       "in_degree": 1,
       "out_degree": 0,
       "total_degree": 1,
-      "pagerank": 0.005132
+      "pagerank": 0.0049
     },
     {
       "id": "plat_modal_rhyme_hf",
@@ -1279,7 +1288,7 @@
       "in_degree": 2,
       "out_degree": 0,
       "total_degree": 2,
-      "pagerank": 0.008113
+      "pagerank": 0.007895
     },
     {
       "id": "plat_text2wetlab",
@@ -1298,7 +1307,7 @@
       "in_degree": 1,
       "out_degree": 0,
       "total_degree": 1,
-      "pagerank": 0.004818
+      "pagerank": 0.004681
     },
     {
       "id": "plat_medicus_discopy_moth",
@@ -1318,7 +1327,7 @@
       "in_degree": 2,
       "out_degree": 2,
       "total_degree": 4,
-      "pagerank": 0.011168
+      "pagerank": 0.010368
     },
     {
       "id": "plat_typesafe_jev",
@@ -1337,7 +1346,7 @@
       "in_degree": 0,
       "out_degree": 13,
       "total_degree": 13,
-      "pagerank": 0.016392
+      "pagerank": 0.015549
     },
     {
       "id": "plat_pyscf_ag2",
@@ -1356,7 +1365,7 @@
       "in_degree": 3,
       "out_degree": 0,
       "total_degree": 3,
-      "pagerank": 0.011067
+      "pagerank": 0.010687
     },
     {
       "id": "plat_cyp3a4_gate1",
@@ -1375,7 +1384,7 @@
       "in_degree": 6,
       "out_degree": 0,
       "total_degree": 6,
-      "pagerank": 0.013351
+      "pagerank": 0.012643
     },
     {
       "id": "plat_opencyp_ftqc",
@@ -1396,7 +1405,7 @@
       "in_degree": 8,
       "out_degree": 0,
       "total_degree": 8,
-      "pagerank": 0.020026
+      "pagerank": 0.019089
     },
     {
       "id": "plat_jev_10ltc_cqa",
@@ -1417,7 +1426,7 @@
       "in_degree": 11,
       "out_degree": 2,
       "total_degree": 13,
-      "pagerank": 0.01908
+      "pagerank": 0.018141
     },
     {
       "id": "plat_opencyp_v1_1_thc",
@@ -1436,9 +1445,9 @@
         "receipt_sha256": "f06654228aab76bca3de3574491e73fa9e8ad1541a033995dae8370e2a9d77a6"
       },
       "in_degree": 10,
-      "out_degree": 2,
-      "total_degree": 12,
-      "pagerank": 0.029638
+      "out_degree": 3,
+      "total_degree": 13,
+      "pagerank": 0.031191
     },
     {
       "id": "plat_cqwm_v0_1",
@@ -1459,7 +1468,7 @@
       "in_degree": 11,
       "out_degree": 3,
       "total_degree": 14,
-      "pagerank": 0.027769
+      "pagerank": 0.026181
     },
     {
       "id": "plat_cqwm_v0_2_helios",
@@ -1482,7 +1491,7 @@
       "in_degree": 8,
       "out_degree": 1,
       "total_degree": 9,
-      "pagerank": 0.021692
+      "pagerank": 0.020465
     },
     {
       "id": "plat_opencyp_v1_2_faers_val",
@@ -1504,7 +1513,7 @@
       "in_degree": 9,
       "out_degree": 1,
       "total_degree": 10,
-      "pagerank": 0.023741
+      "pagerank": 0.022084
     },
     {
       "id": "plat_cqwm_v0_3_depot_8q_comb",
@@ -1525,9 +1534,9 @@
         "receipt_sha256": "66ef29086f39e99938b4efa9765c565d4ca6541a891ec2692725c73d3e6f931e"
       },
       "in_degree": 11,
-      "out_degree": 2,
-      "total_degree": 13,
-      "pagerank": 0.038423
+      "out_degree": 3,
+      "total_degree": 14,
+      "pagerank": 0.038849
     },
     {
       "id": "plat_clinical_swarmworld_v0_1",
@@ -1550,7 +1559,7 @@
       "in_degree": 8,
       "out_degree": 1,
       "total_degree": 9,
-      "pagerank": 0.023375
+      "pagerank": 0.021672
     },
     {
       "id": "plat_clinical_swarmworld_v0_2",
@@ -1574,7 +1583,7 @@
       "in_degree": 10,
       "out_degree": 0,
       "total_degree": 10,
-      "pagerank": 0.032426
+      "pagerank": 0.029397
     },
     {
       "id": "plat_moth_tessa_bipartite",
@@ -1595,9 +1604,9 @@
         "receipt_sha256": "e1eab92b068eeea09e616be5f1e59c76fbc28e2a22eb7a93946204587f641886"
       },
       "in_degree": 8,
-      "out_degree": 1,
-      "total_degree": 9,
-      "pagerank": 0.027606
+      "out_degree": 2,
+      "total_degree": 10,
+      "pagerank": 0.028668
     },
     {
       "id": "plat_zx_pictures_cpm",
@@ -1617,9 +1626,33 @@
         "receipt_sha256": "e20cef32af75a0edd8e504961377ac032a53269d1d2bb9741bff0673e34cfd5d"
       },
       "in_degree": 5,
-      "out_degree": 3,
+      "out_degree": 4,
+      "total_degree": 9,
+      "pagerank": 0.024019
+    },
+    {
+      "id": "plat_ibm_heron_qiskit_sqd",
+      "label": "IBM Heron r2 (ibm_fez 156q) + Qiskit/skills SQD, xslow & Antigravity Curation",
+      "entity_type": "Platform_Receipt",
+      "layer": 7,
+      "curie": "SHA256:98cb05deb786",
+      "external_iri": "",
+      "era": "Era I-III",
+      "summary": "Live 156-qubit IBM Heron r2 (ibm_fez, Job dc8bqk9h8vic73c8vu3g, 11.0s / 600s Open Plan used, 32,768 physical shots) + Qiskit/skills: 20q OpenCYP-FTQC Heavy-Hex LUCJ -> SQD (CYP3A4 1TQN 0.553 mHa & ACE 1O86 0.000 mHa vs 0L FCI + uniform-random SQD control), 9q Tessa 32-PCN DRR MAE 0.0280 (r=0.989), 8q CQWM Comb coherent echo 0.0034 vs mid-reset 0.3186 (xslow node_both 0.0000, 72.9% kept), 2q if_else Test Computing 89.97%, offline 8q OBP, & 140/140 [0,1] PDF bounding-box literature cells.",
+      "metrics": {
+        "ibm_job_id": "dc8bqk9h8vic73c8vu3g",
+        "qpu_seconds_billed": 11.0,
+        "physical_qpu_shots": 32768,
+        "cyp3a4_1tqn_sqd_err_mha": 0.5526,
+        "tessa_ibm_fez_drr_mae": 0.027971,
+        "comb_echo_separation": 0.315186,
+        "curated_pdf_boxes": 140,
+        "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+      },
+      "in_degree": 8,
+      "out_degree": 0,
       "total_degree": 8,
-      "pagerank": 0.022635
+      "pagerank": 0.029011
     },
     {
       "id": "haz_h_ltc_01",
@@ -1637,7 +1670,7 @@
       "in_degree": 1,
       "out_degree": 2,
       "total_degree": 3,
-      "pagerank": 0.006532
+      "pagerank": 0.00616
     },
     {
       "id": "haz_h_ltc_02",
@@ -1655,7 +1688,7 @@
       "in_degree": 2,
       "out_degree": 8,
       "total_degree": 10,
-      "pagerank": 0.016419
+      "pagerank": 0.015086
     },
     {
       "id": "haz_h_ltc_03",
@@ -1673,7 +1706,7 @@
       "in_degree": 1,
       "out_degree": 2,
       "total_degree": 3,
-      "pagerank": 0.004348
+      "pagerank": 0.004203
     },
     {
       "id": "haz_h_ltc_04",
@@ -1689,9 +1722,9 @@
         "standard": "DCB0129 (Epistemic Demarcation) + DCB0160 (ICB CSO Gate)"
       },
       "in_degree": 2,
-      "out_degree": 7,
-      "total_degree": 9,
-      "pagerank": 0.015431
+      "out_degree": 8,
+      "total_degree": 10,
+      "pagerank": 0.017529
     },
     {
       "id": "haz_h_ltc_05",
@@ -1709,7 +1742,7 @@
       "in_degree": 1,
       "out_degree": 1,
       "total_degree": 2,
-      "pagerank": 0.003967
+      "pagerank": 0.00385
     },
     {
       "id": "haz_h_ltc_06",
@@ -1727,7 +1760,7 @@
       "in_degree": 1,
       "out_degree": 1,
       "total_degree": 2,
-      "pagerank": 0.004183
+      "pagerank": 0.004078
     }
   ],
   "edges": [
@@ -3132,6 +3165,70 @@
       "receipt_sha256": "e20cef32af75a0edd8e504961377ac032a53269d1d2bb9741bff0673e34cfd5d"
     },
     {
+      "source": "plat_opencyp_v1_1_thc",
+      "target": "plat_ibm_heron_qiskit_sqd",
+      "predicate": "BENCHMARKED_ON_HERON_SQD_IN",
+      "rationale": "20q Heavy-Hex LUCJ -> qiskit-addon-sqd (spin_sq=0.0) on live 156q ibm_fez reaches 0.553 mHa on CYP3A4 1TQN (+7.15 mHa CC error) & 0.000 mHa on ACE 1O86 vs 0L FCI",
+      "weight": 1.25,
+      "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+    },
+    {
+      "source": "mol_cyp3a4",
+      "target": "plat_ibm_heron_qiskit_sqd",
+      "predicate": "SAMPLED_ON_PHYSICAL_QPU_IN",
+      "rationale": "Live ibm_fez Job dc8bqk9h8vic73c8vu3g samples CAS(10e,10o) Clarithromycin MIC (330 CZ, depth 49) paired with uniform-random SQD control",
+      "weight": 1.25,
+      "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+    },
+    {
+      "source": "mol_pdb_1o86",
+      "target": "plat_ibm_heron_qiskit_sqd",
+      "predicate": "VERIFIED_AS_0L_CONTROL_IN",
+      "rationale": "Closed-shell ACE-Lisinopril Zn2+ CAS(12e,10o) control verified at 0.000 mHa on live ibm_fez (zero quantum speedup claimed)",
+      "weight": 1.25,
+      "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+    },
+    {
+      "source": "plat_moth_tessa_bipartite",
+      "target": "plat_ibm_heron_qiskit_sqd",
+      "predicate": "VALIDATED_ON_REAL_IBM_FEZ_IN",
+      "rationale": "Upgrades Receipt #19 fake_fez stand-in to live ibm_fez 9q 32-PCN Tessa readout (Raw MAE 0.0491 -> DRR 0.0280, r=0.989)",
+      "weight": 1.25,
+      "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+    },
+    {
+      "source": "plat_cqwm_v0_3_depot_8q_comb",
+      "target": "plat_ibm_heron_qiskit_sqd",
+      "predicate": "TESTED_WITH_XSLOW_CHECKS_IN",
+      "rationale": "Live ibm_fez 8q Comb separates coherent bath echo (0.0034; xslow node_both 0.0000 at 72.9% kept) from mid-reset Markov bath (0.3186)",
+      "weight": 1.25,
+      "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+    },
+    {
+      "source": "plat_zx_pictures_cpm",
+      "target": "plat_ibm_heron_qiskit_sqd",
+      "predicate": "EXECUTED_IF_ELSE_SURE_BOX_ON",
+      "rationale": "Ch. 2.4 2q dynamic if_else Quantum Test Computing achieves 89.97% Sure-Box fidelity across 100% of live ibm_fez shots + 8q offline OBP",
+      "weight": 1.25,
+      "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+    },
+    {
+      "source": "prim_x03",
+      "target": "plat_ibm_heron_qiskit_sqd",
+      "predicate": "BRIDGES_SQD_TO_FTQC_IN",
+      "rationale": "Benchmarks sample-based diagonalization (arXiv:2405.05068) at 20q on ibm_fez (11.0s / 600s Open Plan) alongside 140/140 [0,1] PDF provenance boxes",
+      "weight": 1.25,
+      "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+    },
+    {
+      "source": "haz_h_ltc_04",
+      "target": "plat_ibm_heron_qiskit_sqd",
+      "predicate": "GOVERNS_CLINICAL_RISK_OF",
+      "rationale": "Hardware attestation gate enforces quantum_speedup_claimed=False, 0L classical floors, raw-vs-mitigated disclosure, and all 6 DCB0129 hazards OPEN",
+      "weight": 1.25,
+      "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+    },
+    {
       "source": "tx_acei_lisinopril",
       "target": "mol_pdb_1o86",
       "predicate": "COORDINATES_CATALYTIC_ZN2",
@@ -3684,5 +3781,5 @@
       "receipt_sha256": "7d127bfad600711569b260307b58a20f1e43b7cf2f4878632897f000ff980242"
     }
   ],
-  "receipt_sha256": "b971029e01a7ce7c6cea0005250e8ef20cef4b84fb61ca2b96186823d8ff0677"
+  "receipt_sha256": "9bb2dd12936c2aa10d5b440951d112227370879eda750a24f06dd5d72444a8de"
 }

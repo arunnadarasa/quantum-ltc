@@ -1,0 +1,8 @@
+{
+  "job_id": "dc8bqk9h8vic73c8vu3g",
+  "backend_name": "ibm_fez",
+  "shots_per_pub": 4096,
+  "num_pubs": 8,
+  "submitted_utc": "2026-12-03T00:52:33.685481+00:00",
+  "estimated_qpu_seconds": 10.437
+}

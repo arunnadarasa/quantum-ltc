@@ -1,0 +1,546 @@
+{
+  "experiment": "ibm_heron_fez_qiskit_skills_sqd_tessa_comb_and_curated_lit_v1_7",
+  "execution_tier": "physical_qpu",
+  "primary_citations": {
+    "qiskit_skills_repo": "https://github.com/Qiskit/skills (Apache-2.0)",
+    "sqd_arxiv": "2405.05068 (Robledo-Moreno et al., Chemistry Beyond the Scale of Exact Diagonalization on a Quantum-Centric Supercomputer)",
+    "lucj_doi": "10.1039/D3SC02516K (Motta et al., Bridging physical intuition and hardware efficiency for correlated electronic states: the local unitary cluster Jastrow ansatz)",
+    "tessa_arxiv": "2611.18440 (Bultrini, Tessa: Encoding Classical Data Across an Entire Quantum Processor)",
+    "antigravity_science_blog": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+  },
+  "package_versions": {
+    "qiskit": "2.6.2",
+    "qiskit-ibm-runtime": "0.49.1",
+    "qiskit-aer": "0.18.4",
+    "qiskit-addon-sqd": "0.14.1",
+    "qiskit-addon-obp": "0.3.0",
+    "qiskit-addon-utils": "0.4.0",
+    "qiskit-mitigation": "0.2.0",
+    "ffsim": "0.0.86",
+    "pyscf": "2.15.0"
+  },
+  "hardware_execution_attestation": {
+    "ibm_job_ids": [
+      "dc8bqk9h8vic73c8vu3g"
+    ],
+    "backend_name": "ibm_fez",
+    "processor_family": "IBM Heron r2 (156 qubits, tunable couplers, native cz/xslow/if_else/measure_reset)",
+    "num_pubs_packed": 8,
+    "shots_per_pub": 4096,
+    "total_physical_shots": 32768,
+    "preflight_estimated_qpu_seconds": 10.437,
+    "circuits_execution_seconds": 8.6032,
+    "qpu_seconds_billed": 11.0,
+    "resource_units_charged": 0.17199,
+    "open_plan_limit_seconds": 600,
+    "open_plan_remaining_seconds_after": 565.0,
+    "job_timestamps": {
+      "created": "2026-12-03T00:52:33.567386Z",
+      "finished": "2026-12-03T00:52:54.96666Z",
+      "running": "2026-12-03T00:52:34.953087Z"
+    },
+    "quantum_speedup_claimed": false,
+    "raw_vs_mitigated_disclosed": true
+  },
+  "preflight_inspect_isa_report": {
+    "sub_job_overhead_seconds": 2.0,
+    "shots_per_pub": 4096,
+    "num_pubs": 8,
+    "estimated_circuit_seconds": 8.437,
+    "estimated_total_qpu_seconds": 10.437,
+    "max_qpu_seconds_cap": 15.0,
+    "within_budget_cap": true,
+    "pubs": [
+      {
+        "pub_index": 0,
+        "name": "lucj_20q_cyp3a4_1tqn",
+        "num_qubits_circuit": 156,
+        "ops": {
+          "sx": 975,
+          "rz": 939,
+          "cz": 330,
+          "x": 38,
+          "measure": 20,
+          "barrier": 1
+        },
+        "cz_gates": 330,
+        "depth_2q": 49,
+        "unique_2q_layers": 91,
+        "per_shot_us": 258.57,
+        "shots": 4096,
+        "estimated_pub_seconds": 1.0591
+      },
+      {
+        "pub_index": 1,
+        "name": "lucj_20q_ace_1o86",
+        "num_qubits_circuit": 156,
+        "ops": {
+          "sx": 918,
+          "rz": 893,
+          "cz": 300,
+          "x": 37,
+          "measure": 20,
+          "barrier": 1
+        },
+        "cz_gates": 300,
+        "depth_2q": 42,
+        "unique_2q_layers": 90,
+        "per_shot_us": 257.83,
+        "shots": 4096,
+        "estimated_pub_seconds": 1.0561
+      },
+      {
+        "pub_index": 2,
+        "name": "tessa_9q_32pcn_z",
+        "num_qubits_circuit": 156,
+        "ops": {
+          "sx": 140,
+          "rz": 101,
+          "cz": 60,
+          "measure": 9,
+          "barrier": 1
+        },
+        "cz_gates": 60,
+        "depth_2q": 45,
+        "unique_2q_layers": 12,
+        "per_shot_us": 258.11,
+        "shots": 4096,
+        "estimated_pub_seconds": 1.0572
+      },
+      {
+        "pub_index": 3,
+        "name": "tessa_9q_32pcn_h_ka",
+        "num_qubits_circuit": 156,
+        "ops": {
+          "sx": 143,
+          "rz": 109,
+          "cz": 60,
+          "measure": 9,
+          "x": 2,
+          "barrier": 1
+        },
+        "cz_gates": 60,
+        "depth_2q": 45,
+        "unique_2q_layers": 13,
+        "per_shot_us": 258.11,
+        "shots": 4096,
+        "estimated_pub_seconds": 1.0572
+      },
+      {
+        "pub_index": 4,
+        "name": "cqwm_8q_comb_coherent",
+        "num_qubits_circuit": 156,
+        "ops": {
+          "sx": 22,
+          "rz": 18,
+          "cz": 12,
+          "measure": 8,
+          "x": 1
+        },
+        "cz_gates": 12,
+        "depth_2q": 6,
+        "unique_2q_layers": 4,
+        "per_shot_us": 253.9,
+        "shots": 4096,
+        "estimated_pub_seconds": 1.04
+      },
+      {
+        "pub_index": 5,
+        "name": "cqwm_8q_comb_mid_reset",
+        "num_qubits_circuit": 156,
+        "ops": {
+          "sx": 29,
+          "rz": 27,
+          "cz": 14,
+          "measure": 10,
+          "reset": 2
+        },
+        "cz_gates": 14,
+        "depth_2q": 8,
+        "unique_2q_layers": 8,
+        "per_shot_us": 257.4,
+        "shots": 4096,
+        "estimated_pub_seconds": 1.0543
+      },
+      {
+        "pub_index": 6,
+        "name": "cqwm_8q_comb_coherent_xslow_checked",
+        "num_qubits_circuit": 156,
+        "ops": {
+          "measure": 24,
+          "sx": 22,
+          "rz": 18,
+          "xslow": 16,
+          "cz": 12,
+          "x": 9,
+          "barrier": 3
+        },
+        "cz_gates": 12,
+        "depth_2q": 6,
+        "unique_2q_layers": 4,
+        "per_shot_us": 259.24,
+        "shots": 4096,
+        "estimated_pub_seconds": 1.0618
+      },
+      {
+        "pub_index": 7,
+        "name": "zx_ch2_4_mcmr_if_else_2q",
+        "num_qubits_circuit": 156,
+        "ops": {
+          "rz": 9,
+          "sx": 5,
+          "measure": 2,
+          "cz": 1,
+          "if_else": 1
+        },
+        "cz_gates": 1,
+        "depth_2q": 1,
+        "unique_2q_layers": 1,
+        "per_shot_us": 256.67,
+        "shots": 4096,
+        "estimated_pub_seconds": 1.0513
+      }
+    ]
+  },
+  "opencyp_20q_lucj_sqd_benchmarks": {
+    "cyp3a4_1tqn_cas10e10o": {
+      "label": "CYP3A4 1TQN CLR-MIC CAS(10e,10o)",
+      "norb": 10,
+      "nelec": [
+        5,
+        5
+      ],
+      "exact_fci_singlet_ha": -1940.13807757,
+      "ref_determinant_ha": -1939.97839146,
+      "ccsd_in_fcidump_basis_ha": -1940.13294887,
+      "published_rccsdt_abs_err_mha": 7.1487,
+      "noiseless_lucj_sqd": {
+        "energy_total_ha": -1940.0884035467316,
+        "energy_electronic_ha": -25.041195292928403,
+        "p_right_particle_sector": 1.0,
+        "subspace_dimension": 1444,
+        "spin_square_target": 0.0
+      },
+      "noiseless_lucj_sqd_abs_err_mha": 49.674,
+      "uniform_random_sqd_control": {
+        "energy_total_ha": -1940.1380775736486,
+        "energy_electronic_ha": -25.090869319845503,
+        "p_right_particle_sector": 0.060547,
+        "subspace_dimension": 63504,
+        "spin_square_target": 0.0
+      },
+      "uniform_random_sqd_abs_err_mha": 0.0,
+      "ibm_fez_lucj_sqd": {
+        "energy_total_ha": -1940.1375249521898,
+        "energy_electronic_ha": -25.0903166983866,
+        "p_right_particle_sector": 0.099121,
+        "subspace_dimension": 57600,
+        "spin_square_target": 0.0
+      },
+      "ibm_fez_lucj_sqd_abs_err_mha": 0.5526,
+      "transpiled_cz_gates": 330,
+      "transpiled_2q_depth": 49
+    },
+    "ace_1o86_cas12e10o": {
+      "label": "ACE 1O86 Lisinopril Zn2+ CAS(12e,10o)",
+      "norb": 10,
+      "nelec": [
+        6,
+        6
+      ],
+      "exact_fci_singlet_ha": -2040.58738317,
+      "ref_determinant_ha": -2040.58407119,
+      "ccsd_in_fcidump_basis_ha": -2040.58730479,
+      "published_rccsdt_abs_err_mha": 0.00566,
+      "noiseless_lucj_sqd": {
+        "energy_total_ha": -2040.5841681310546,
+        "energy_electronic_ha": -28.14931836575968,
+        "p_right_particle_sector": 1.0,
+        "subspace_dimension": 4,
+        "spin_square_target": 0.0
+      },
+      "noiseless_lucj_sqd_abs_err_mha": 3.215,
+      "uniform_random_sqd_control": {
+        "energy_total_ha": -2040.5873831270583,
+        "energy_electronic_ha": -28.152533361763307,
+        "p_right_particle_sector": 0.043213,
+        "subspace_dimension": 33489,
+        "spin_square_target": 0.0
+      },
+      "uniform_random_sqd_abs_err_mha": 0.0,
+      "ibm_fez_lucj_sqd": {
+        "energy_total_ha": -2040.5873829192333,
+        "energy_electronic_ha": -28.152533153938258,
+        "p_right_particle_sector": 0.107666,
+        "subspace_dimension": 25281,
+        "spin_square_target": 0.0
+      },
+      "ibm_fez_lucj_sqd_abs_err_mha": 0.0002,
+      "transpiled_cz_gates": 300,
+      "transpiled_2q_depth": 42
+    }
+  },
+  "tessa_9q_32pcn_real_vs_fake_fez": {
+    "aer_noiseless_z": {
+      "raw_mae_normalized": 0.008743,
+      "raw_pearson_r": 0.999142
+    },
+    "receipt19_moth_fake_fez_reference": {
+      "raw_mae_norm": 0.06216,
+      "raw_pearson_r": 0.91808,
+      "drr_mean_std_mae_norm": 0.05459,
+      "drr_mean_std_pearson_r": 0.91876
+    },
+    "ibm_fez_z_payload": {
+      "total_shots": 4096,
+      "undefined_slots": 0,
+      "raw_mae_normalized": 0.049142,
+      "raw_pearson_r": 0.98902,
+      "drr_mean_std_mae_normalized": 0.027971,
+      "drr_mean_std_pearson_r": 0.98902,
+      "drr_mae_reduction_pct": 43.08,
+      "decoded_raw": [
+        60.15842,
+        53.73516,
+        56.12286,
+        58.67984,
+        56.62906,
+        51.33297,
+        59.23287,
+        51.70812,
+        50.37602,
+        53.4379,
+        49.80831,
+        50.7145,
+        55.79709,
+        52.12441,
+        53.33132,
+        60.30914,
+        67.93395,
+        63.26841,
+        57.42242,
+        63.95431,
+        52.06227,
+        62.34205,
+        58.95688,
+        63.45496,
+        61.6293,
+        62.45222,
+        69.52233,
+        54.55993,
+        53.87704,
+        53.6351,
+        54.50434,
+        55.98409
+      ],
+      "decoded_drr": [
+        61.01293,
+        52.52115,
+        55.67777,
+        59.0582,
+        56.34698,
+        49.34537,
+        59.78931,
+        49.84132,
+        48.08024,
+        52.12816,
+        47.32971,
+        48.52772,
+        55.24709,
+        50.39167,
+        51.98725,
+        61.21218,
+        71.29247,
+        65.12445,
+        57.39584,
+        66.03123,
+        50.30952,
+        63.89977,
+        59.42444,
+        65.37108,
+        62.95749,
+        64.04542,
+        73.39236,
+        53.61152,
+        52.70872,
+        52.38886,
+        53.53803,
+        55.49431
+      ]
+    },
+    "ibm_fez_h_coherence": {
+      "total_shots": 4096,
+      "mean_abs_ka_error": 0.105425,
+      "max_abs_ka_error": 0.172867,
+      "address_coherences": [
+        {
+          "address_qubit": 0,
+          "ka_exact_eq16": 0.823746,
+          "ka_measured": 0.650879,
+          "abs_error": 0.172867
+        },
+        {
+          "address_qubit": 2,
+          "ka_exact_eq16": 0.805786,
+          "ka_measured": 0.749512,
+          "abs_error": 0.056274
+        },
+        {
+          "address_qubit": 4,
+          "ka_exact_eq16": 0.688504,
+          "ka_measured": 0.55957,
+          "abs_error": 0.128933
+        },
+        {
+          "address_qubit": 6,
+          "ka_exact_eq16": 0.75835,
+          "ka_measured": 0.672852,
+          "abs_error": 0.085498
+        },
+        {
+          "address_qubit": 8,
+          "ka_exact_eq16": 0.626035,
+          "ka_measured": 0.54248,
+          "abs_error": 0.083555
+        }
+      ]
+    }
+  },
+  "cqwm_8q_comb_and_xslow_non_markovian_audit": {
+    "exact_noiseless_floor": {
+      "p_organ_adverse_true": 0.35,
+      "p_bath_echo_1_coherent_exact": 0.0,
+      "p_bath_echo_1_markov_reset_exact": 0.35,
+      "exact_non_markovian_echo_gap": 0.35,
+      "p_asps_syndrome_pass_exact": 1.0
+    },
+    "ibm_fez_coherent_comb": {
+      "total_shots": 4096,
+      "p_bath_echo_1_raw": 0.003418,
+      "p_bath_echo_1_asps_postselected": 0.003686,
+      "p_organ_adverse_raw": 0.358887,
+      "asps_syndrome_keep_fraction": 0.927246,
+      "p_organ_adverse_asps_postselected": 0.351501,
+      "maybe_box_adverse_shift_vs_true_0p35": 0.001501
+    },
+    "ibm_fez_mid_reset_markov_comb": {
+      "total_shots": 4096,
+      "p_bath_echo_1_raw": 0.318604,
+      "p_bath_echo_1_asps_postselected": 0.316191,
+      "p_organ_adverse_raw": 0.327881,
+      "asps_syndrome_keep_fraction": 0.864014,
+      "p_organ_adverse_asps_postselected": 0.312235,
+      "maybe_box_adverse_shift_vs_true_0p35": -0.037765
+    },
+    "ibm_fez_non_markovian_echo_separation": 0.315186,
+    "ibm_fez_xslow_checked_comb": {
+      "raw_with_xslow_pulses_unfiltered": {
+        "total_shots": 4096,
+        "p_bath_echo_1_raw": 0.012695,
+        "p_bath_echo_1_asps_postselected": 0.012237,
+        "p_organ_adverse_raw": 0.354736,
+        "asps_syndrome_keep_fraction": 0.917725,
+        "p_organ_adverse_asps_postselected": 0.349295,
+        "maybe_box_adverse_shift_vs_true_0p35": -0.000705
+      },
+      "postselection_strategies": {
+        "edge_both": {
+          "kept_shots": 3906,
+          "kept_fraction": 0.953613,
+          "p_bath_echo_1": 0.012033,
+          "p_organ_adverse": 0.34767,
+          "xslow_plus_asps_kept_shots": 3664,
+          "xslow_plus_asps_p_bath_echo_1": 0.012009,
+          "xslow_plus_asps_p_organ_adverse": 0.344978,
+          "adverse_shift_vs_true_0p35": -0.00233
+        },
+        "node_pre": {
+          "kept_shots": 3449,
+          "kept_fraction": 0.842041,
+          "p_bath_echo_1": 0.004929,
+          "p_organ_adverse": 0.345028,
+          "xslow_plus_asps_kept_shots": 3352,
+          "xslow_plus_asps_p_bath_echo_1": 0.004773,
+          "xslow_plus_asps_p_organ_adverse": 0.342482,
+          "adverse_shift_vs_true_0p35": -0.004972
+        },
+        "node_both": {
+          "kept_shots": 2986,
+          "kept_fraction": 0.729004,
+          "p_bath_echo_1": 0.0,
+          "p_organ_adverse": 0.336236,
+          "xslow_plus_asps_kept_shots": 2941,
+          "xslow_plus_asps_p_bath_echo_1": 0.0,
+          "xslow_plus_asps_p_organ_adverse": 0.33526,
+          "adverse_shift_vs_true_0p35": -0.013764
+        }
+      }
+    }
+  },
+  "zx_2q_mcmr_if_else_and_offline_8q_obp": {
+    "ibm_fez_2q_mcmr_test_computing": {
+      "total_shots": 4096,
+      "maybe_box_mid0_fraction": 0.477051,
+      "maybe_box_mid0_target_fidelity": 0.89304,
+      "corrected_mid1_branch_fidelity": 0.905696,
+      "sure_box_100pct_shots_fidelity": 0.899658,
+      "effective_yield_gain_ratio": 2.0962
+    },
+    "offline_8q_obp_backpropagation": {
+      "n_qubits": 8,
+      "original_slices": 16,
+      "remaining_slices": 9,
+      "slices_backpropagated": 7,
+      "original_2q_gates": 18,
+      "reduced_2q_gates": 10,
+      "backpropagated_pauli_terms": 21,
+      "exact_statevector_ev": -0.22842044,
+      "backpropagated_ev": -0.23246068,
+      "abs_error_vs_exact": 0.00404024,
+      "certified_truncation_bound": 0.02790051,
+      "within_certified_bound": true,
+      "qpu_seconds_consumed": 0.0
+    }
+  },
+  "antigravity_curated_literature_provenance": {
+    "passed": true,
+    "record_count": 20,
+    "papers_covered": [
+      "10.1007/s40262-024-01350-x",
+      "2405.05068",
+      "2611.18440"
+    ],
+    "verified_cell_boxes": 140,
+    "errors": []
+  },
+  "epistemic_demarcation": {
+    "physical_hardware_shots": 32768,
+    "wet_lab_experiments_performed": 0,
+    "phi_present": false,
+    "autonomous_clinical_decisions": 0,
+    "closed_hazards_claimed": 0,
+    "open_clinical_hazards": [
+      "H-LTC-01",
+      "H-LTC-02",
+      "H-LTC-03",
+      "H-LTC-04",
+      "H-LTC-05",
+      "H-LTC-06"
+    ],
+    "scientific_interpretation": "At 20 qubits (10 spatial orbitals), exact 0L PySCF FCI solves both CYP3A4 1TQN CAS(10e,10o) and ACE 1O86 CAS(12e,10o) in milliseconds; zero quantum speedup is claimed. Consistent with Qiskit/skills (`simulate-fermionic-systems`), hardware noise + SQD configuration recovery broadens the sampled determinant support beyond noiseless n_reps=1 LUCJ, while classical uniform-random configuration recovery provides an essential dequantization control."
+  },
+  "figure19_path": "samskrift/figures/figure19_ibm_heron_sqd_comb.png",
+  "figure19_sha256": "537857e9678e0060c89d8cb2b117aeb76b607e71bd2140f0c25c2a94af5f5430",
+  "total_wall_clock_seconds": 29.828,
+  "classical_floor_baseline": "Exact 0L PySCF Singlet FCI (-1940.138078 Ha CYP3A4 1TQN; -2040.587383 Ha ACE 1O86) + Uniform-Random SQD Configuration-Recovery Control + Exact O(sum_d 2^{m_d}) Proposition 1 Tessa Floor + Exact 256x256 CQWM Comb Statevector & 8q OBP Statevector Floor",
+  "ml_dsa_65_envelope": {
+    "algorithm": "NIST-FIPS-204-ML-DSA-65",
+    "signed_digest_sha256": "da9464684449eeee11eb1963dec65b5b88c294d989b4bc9ef2667adef9f65dc2",
+    "public_key_sha256": "1a123fcb397a2800609ce8da6dbf4af4398e6821f96c6a55f26b2acd1ee8fb8e",
+    "signature_bytes": 3309,
+    "signature_sha256": "1265ab05f4e724879705a4106ed97a79fd9e4ab9184929a8468cdad6015b3588",
+    "public_key_b64": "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",
+    "signature_b64": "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"
+  },
+  "receipt_sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e"
+}

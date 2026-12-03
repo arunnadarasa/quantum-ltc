@@ -4699,6 +4699,91 @@
       ]
     }
   },
+  "ibm_heron_sqd": {
+    "job_id": "dc8bqk9h8vic73c8vu3g",
+    "qpu_seconds_billed": 11.0,
+    "sqd_bars": [
+      {
+        "label": "Noiseless LUCJ (n=1)",
+        "cyp_mha": 49.674,
+        "ace_mha": 3.215
+      },
+      {
+        "label": "Uniform Rand + SQD",
+        "cyp_mha": 0.004,
+        "ace_mha": 0.004
+      },
+      {
+        "label": "Live ibm_fez LUCJ + SQD",
+        "cyp_mha": 0.5526,
+        "ace_mha": 0.004
+      },
+      {
+        "label": "Classical 0L RCCSD(T)",
+        "cyp_mha": 7.1487,
+        "ace_mha": 0.00566
+      }
+    ],
+    "tessa_bars": [
+      {
+        "label": "Aer Noiseless (8192)",
+        "mae": 0.008743,
+        "r": 0.999142
+      },
+      {
+        "label": "Receipt #19 fake_fez Raw",
+        "mae": 0.06216,
+        "r": 0.91808
+      },
+      {
+        "label": "Receipt #19 fake_fez DRR",
+        "mae": 0.05459,
+        "r": 0.91876
+      },
+      {
+        "label": "Live ibm_fez Raw (4096)",
+        "mae": 0.049142,
+        "r": 0.98902
+      },
+      {
+        "label": "Live ibm_fez DRR mean_std",
+        "mae": 0.027971,
+        "r": 0.98902
+      }
+    ],
+    "comb_bars": [
+      {
+        "label": "Coherent (||) Exact 0L",
+        "echo": 0.0,
+        "kept_pct": 100.0
+      },
+      {
+        "label": "Coherent (||) ibm_fez Raw",
+        "echo": 0.003418,
+        "kept_pct": 100.0
+      },
+      {
+        "label": "Coherent (||) ASPS",
+        "echo": 0.003686,
+        "kept_pct": 92.7
+      },
+      {
+        "label": "xslow Edge Pre+Post",
+        "echo": 0.012033,
+        "kept_pct": 95.4
+      },
+      {
+        "label": "xslow Node Pre+Post",
+        "echo": 0.0,
+        "kept_pct": 72.9
+      },
+      {
+        "label": "Mid-Reset (|) ibm_fez Markov",
+        "echo": 0.318604,
+        "kept_pct": 100.0
+      }
+    ]
+  },
   "external_submissions": [
     {
       "submission_id": "ext-deprivation-equity-v1",
@@ -5005,6 +5090,13 @@
   ],
   "receipts_summary": [
     {
+      "file": "ibm_heron_sqd_comb_receipt.json",
+      "sha256": "98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e",
+      "platforms": "<code>IBM Heron r2</code> (<code>ibm_fez</code> 156q, Job <code>dc8bqk9h8vic73c8vu3g</code>, <code>11.0s / 600s</code> Open Plan, <code>32,768</code> physical shots), <code>Qiskit/skills</code> (<code>qiskit-addon-sqd</code>, <code>qiskit-mitigation xslow</code>, <code>qiskit-addon-obp</code>, <code>ffsim</code>), Antigravity <code>verify_provenance.py</code> + <code>ML-DSA-65</code>",
+      "metrics": "<code>20q</code> <code>CYP3A4 1TQN</code> <code>LUCJ\u2192SQD</code> <code>0.553 mHa</code> (vs <code>+7.15 mHa</code> CC) &amp; <code>ACE 1O86</code> <code>0.000 mHa</code>; <code>9q</code> <code>Tessa</code> DRR MAE <code>0.0280</code> (<code>r=0.989</code>); <code>8q</code> Comb echo <code>0.0034</code> vs mid-reset <code>0.3186</code> (<code>xslow</code> <code>0.0000</code>, <code>72.9%</code> kept); <code>2q if_else</code> <code>89.97%</code>; <code>140/140</code> PDF boxes",
+      "floor": "Exact 0L PySCF Singlet FCI + Uniform-Random SQD + Prop. 1"
+    },
+    {
       "file": "zx_pictures_cpm_comb_receipt.json",
       "sha256": "e20cef32af75a0edd8e504961377ac032a53269d1d2bb9741bff0673e34cfd5d",
       "platforms": "<code>ZX-Pictures &amp; CPM Engine</code> (Coecke &amp; Gogioso 2023; <code>doi:10.1017/9781316219317</code>), <code>DisCoPy</code>, <code>Guppy 1.0 \u2192 HUGR</code> (<code>Selene</code> 4,096 shots) + <code>ML-DSA-65</code>",
@@ -5146,14 +5238,14 @@
     },
     {
       "file": "quantum_ltc_knowledge_graph.json",
-      "sha256": "b971029e01a7ce7c6cea0005250e8ef20cef4b84fb61ca2b96186823d8ff0677",
+      "sha256": "9bb2dd12936c2aa10d5b440951d112227370879eda750a24f06dd5d72444a8de",
       "platforms": "EMBL-EBI OLS4 (<code>DOID</code>), <code>ChEMBL_37</code>, PubMed, <code>openFDA FAERS</code>, UK OHID/NHSBSA (OGL v3.0), SNOMED CT, UniProtKB, RCSB PDB (<code>7 structures</code>), <code>OpenCYP-FTQC v1.2</code>, <code>CQWM v0.1\u2013v0.3</code>, <code>Clinical SwarmWorld v0.1\u2013v0.2</code>, <code>Tessa</code>, <code>ZX-Pictures &amp; CPM</code>, <code>qltc v1.6</code>, <code>Jev 1.14</code>, JSON-LD 1.1",
-      "metrics": "<code>77</code> nodes, <code>244</code> directed semantic triples across 8 ontology layers (1 connected component)",
+      "metrics": "<code>78</code> nodes, <code>252</code> directed semantic triples across 8 ontology layers (1 connected component)",
       "floor": "Live OLS4, ChEMBL37, PubMed, openFDA & UK OGL v3.0 verified"
     }
   ],
   "knowledge_graph": {
-    "receipt_sha256": "b971029e01a7ce7c6cea0005250e8ef20cef4b84fb61ca2b96186823d8ff0677",
+    "receipt_sha256": "9bb2dd12936c2aa10d5b440951d112227370879eda750a24f06dd5d72444a8de",
     "categories": [
       {
         "id": "NCL_LTC_Condition",
@@ -5204,7 +5296,7 @@
         "Molecular_Target": 15,
         "Quantum_Primitive": 10,
         "Logical_Era": 4,
-        "Platform_Receipt": 22,
+        "Platform_Receipt": 23,
         "DCB0129_Hazard": 6
       }
     },
@@ -5221,9 +5313,9 @@
         "in_degree": 0,
         "out_degree": 10,
         "total_degree": 10,
-        "pagerank": 0.011127,
-        "betweenness_centrality": 0.0371,
-        "closeness_centrality": 0.4444
+        "pagerank": 0.01068,
+        "betweenness_centrality": 0.036,
+        "closeness_centrality": 0.4451
       },
       {
         "id": "ltc_af",
@@ -5237,9 +5329,9 @@
         "in_degree": 0,
         "out_degree": 6,
         "total_degree": 6,
-        "pagerank": 0.006629,
-        "betweenness_centrality": 0.0115,
-        "closeness_centrality": 0.3938
+        "pagerank": 0.006422,
+        "betweenness_centrality": 0.0113,
+        "closeness_centrality": 0.3949
       },
       {
         "id": "ltc_htn",
@@ -5253,9 +5345,9 @@
         "in_degree": 0,
         "out_degree": 9,
         "total_degree": 9,
-        "pagerank": 0.012759,
-        "betweenness_centrality": 0.0474,
-        "closeness_centrality": 0.4222
+        "pagerank": 0.012078,
+        "betweenness_centrality": 0.0459,
+        "closeness_centrality": 0.4208
       },
       {
         "id": "ltc_t2d",
@@ -5269,9 +5361,9 @@
         "in_degree": 0,
         "out_degree": 8,
         "total_degree": 8,
-        "pagerank": 0.011181,
-        "betweenness_centrality": 0.0286,
-        "closeness_centrality": 0.4176
+        "pagerank": 0.010447,
+        "betweenness_centrality": 0.0279,
+        "closeness_centrality": 0.4185
       },
       {
         "id": "ltc_t1d",
@@ -5285,9 +5377,9 @@
         "in_degree": 0,
         "out_degree": 5,
         "total_degree": 5,
-        "pagerank": 0.006138,
-        "betweenness_centrality": 0.0054,
-        "closeness_centrality": 0.38
+        "pagerank": 0.005936,
+        "betweenness_centrality": 0.0053,
+        "closeness_centrality": 0.3793
       },
       {
         "id": "ltc_ckd",
@@ -5301,9 +5393,9 @@
         "in_degree": 0,
         "out_degree": 11,
         "total_degree": 11,
-        "pagerank": 0.015346,
-        "betweenness_centrality": 0.036,
-        "closeness_centrality": 0.4419
+        "pagerank": 0.014432,
+        "betweenness_centrality": 0.035,
+        "closeness_centrality": 0.4425
       },
       {
         "id": "ltc_masld",
@@ -5317,9 +5409,9 @@
         "in_degree": 0,
         "out_degree": 7,
         "total_degree": 7,
-        "pagerank": 0.011297,
-        "betweenness_centrality": 0.0413,
-        "closeness_centrality": 0.4043
+        "pagerank": 0.010941,
+        "betweenness_centrality": 0.0408,
+        "closeness_centrality": 0.4053
       },
       {
         "id": "ltc_copd",
@@ -5333,9 +5425,9 @@
         "in_degree": 0,
         "out_degree": 12,
         "total_degree": 12,
-        "pagerank": 0.019457,
-        "betweenness_centrality": 0.0591,
-        "closeness_centrality": 0.4471
+        "pagerank": 0.018237,
+        "betweenness_centrality": 0.0578,
+        "closeness_centrality": 0.4477
       },
       {
         "id": "ltc_asthma",
@@ -5349,9 +5441,9 @@
         "in_degree": 1,
         "out_degree": 9,
         "total_degree": 10,
-        "pagerank": 0.014083,
-        "betweenness_centrality": 0.036,
-        "closeness_centrality": 0.4222
+        "pagerank": 0.013403,
+        "betweenness_centrality": 0.035,
+        "closeness_centrality": 0.4208
       },
       {
         "id": "stage_call_recall",
@@ -5365,9 +5457,9 @@
         "in_degree": 10,
         "out_degree": 3,
         "total_degree": 13,
-        "pagerank": 0.016983,
-        "betweenness_centrality": 0.0481,
-        "closeness_centrality": 0.4318
+        "pagerank": 0.016184,
+        "betweenness_centrality": 0.0466,
+        "closeness_centrality": 0.4302
       },
       {
         "id": "stage_1_check_test",
@@ -5381,9 +5473,9 @@
         "in_degree": 11,
         "out_degree": 3,
         "total_degree": 14,
-        "pagerank": 0.020619,
-        "betweenness_centrality": 0.0804,
-        "closeness_centrality": 0.4393
+        "pagerank": 0.019809,
+        "betweenness_centrality": 0.0782,
+        "closeness_centrality": 0.4375
       },
       {
         "id": "stage_2_mdt_review",
@@ -5397,9 +5489,9 @@
         "in_degree": 5,
         "out_degree": 3,
         "total_degree": 8,
-        "pagerank": 0.011825,
-        "betweenness_centrality": 0.0525,
-        "closeness_centrality": 0.4176
+        "pagerank": 0.0114,
+        "betweenness_centrality": 0.0508,
+        "closeness_centrality": 0.4162
       },
       {
         "id": "stage_3_pcsp",
@@ -5413,9 +5505,9 @@
         "in_degree": 5,
         "out_degree": 2,
         "total_degree": 7,
-        "pagerank": 0.013846,
-        "betweenness_centrality": 0.0434,
-        "closeness_centrality": 0.3918
+        "pagerank": 0.013344,
+        "betweenness_centrality": 0.0425,
+        "closeness_centrality": 0.3909
       },
       {
         "id": "stage_4_continuity",
@@ -5429,9 +5521,9 @@
         "in_degree": 2,
         "out_degree": 2,
         "total_degree": 4,
-        "pagerank": 0.008638,
-        "betweenness_centrality": 0.0172,
-        "closeness_centrality": 0.3486
+        "pagerank": 0.008317,
+        "betweenness_centrality": 0.0167,
+        "closeness_centrality": 0.3484
       },
       {
         "id": "mol_ace",
@@ -5445,9 +5537,9 @@
         "in_degree": 5,
         "out_degree": 1,
         "total_degree": 6,
-        "pagerank": 0.009495,
-        "betweenness_centrality": 0.0242,
-        "closeness_centrality": 0.3781
+        "pagerank": 0.009183,
+        "betweenness_centrality": 0.0235,
+        "closeness_centrality": 0.3793
       },
       {
         "id": "mol_pdb_1o86",
@@ -5459,11 +5551,11 @@
         "metric": "2.0 \u00c5 X-ray structure of human C-domain ACE bound to lisinopril; Zn2+ coordinated by HIS383, HIS387, GLU411 at 2.141 \u00c5. [zn_lpr_distance_A: 2.1413 \u00b7 steric_clashes_under_2A: 0 \u00b7 era_iii_cas: CAS(36e,26o) -> 52 data + 12 ancilla = 64L]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 2,
-        "out_degree": 4,
-        "total_degree": 6,
-        "pagerank": 0.01321,
-        "betweenness_centrality": 0.0175,
-        "closeness_centrality": 0.3707
+        "out_degree": 5,
+        "total_degree": 7,
+        "pagerank": 0.015657,
+        "betweenness_centrality": 0.0196,
+        "closeness_centrality": 0.385
       },
       {
         "id": "mol_slc5a2",
@@ -5477,9 +5569,9 @@
         "in_degree": 4,
         "out_degree": 1,
         "total_degree": 5,
-        "pagerank": 0.008257,
-        "betweenness_centrality": 0.0088,
-        "closeness_centrality": 0.3619
+        "pagerank": 0.007938,
+        "betweenness_centrality": 0.0085,
+        "closeness_centrality": 0.3615
       },
       {
         "id": "mol_glp1r",
@@ -5493,9 +5585,9 @@
         "in_degree": 3,
         "out_degree": 0,
         "total_degree": 3,
-        "pagerank": 0.006395,
-        "betweenness_centrality": 0.0022,
-        "closeness_centrality": 0.3262
+        "pagerank": 0.00617,
+        "betweenness_centrality": 0.0021,
+        "closeness_centrality": 0.3263
       },
       {
         "id": "mol_adrb2",
@@ -5509,9 +5601,9 @@
         "in_degree": 3,
         "out_degree": 0,
         "total_degree": 3,
-        "pagerank": 0.00584,
+        "pagerank": 0.005622,
         "betweenness_centrality": 0.0017,
-        "closeness_centrality": 0.3378
+        "closeness_centrality": 0.3377
       },
       {
         "id": "mol_il6",
@@ -5525,9 +5617,9 @@
         "in_degree": 4,
         "out_degree": 1,
         "total_degree": 5,
-        "pagerank": 0.007445,
-        "betweenness_centrality": 0.0093,
-        "closeness_centrality": 0.3689
+        "pagerank": 0.007206,
+        "betweenness_centrality": 0.0091,
+        "closeness_centrality": 0.3684
       },
       {
         "id": "mol_angii_1n9v",
@@ -5541,8 +5633,8 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.005118,
-        "betweenness_centrality": 0.0087,
+        "pagerank": 0.004969,
+        "betweenness_centrality": 0.0084,
         "closeness_centrality": 0.3319
       },
       {
@@ -5557,9 +5649,9 @@
         "in_degree": 1,
         "out_degree": 0,
         "total_degree": 1,
-        "pagerank": 0.003302,
+        "pagerank": 0.003235,
         "betweenness_centrality": 0.0,
-        "closeness_centrality": 0.289
+        "closeness_centrality": 0.2895
       },
       {
         "id": "mol_cyp3a4",
@@ -5571,11 +5663,11 @@
         "metric": "Human microsomal Cytochrome P450 3A4 (chr7:99756966-99784184; CYP3A4*22 rs35599367 AVI Phred 8.05) metabolizing >50% of statin/CCB/DOAC/ICS regimens. [avi_phred_star22: 8.05 \u00b7 locus: chr7:99756966-99784184]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 5,
-        "out_degree": 5,
-        "total_degree": 10,
-        "pagerank": 0.015348,
-        "betweenness_centrality": 0.055,
-        "closeness_centrality": 0.427
+        "out_degree": 6,
+        "total_degree": 11,
+        "pagerank": 0.017565,
+        "betweenness_centrality": 0.0579,
+        "closeness_centrality": 0.435
       },
       {
         "id": "mol_pdb_1tqn",
@@ -5589,9 +5681,9 @@
         "in_degree": 1,
         "out_degree": 5,
         "total_degree": 6,
-        "pagerank": 0.011474,
-        "betweenness_centrality": 0.009,
-        "closeness_centrality": 0.3878
+        "pagerank": 0.010738,
+        "betweenness_centrality": 0.007,
+        "closeness_centrality": 0.3889
       },
       {
         "id": "mol_pdb_5te8",
@@ -5605,9 +5697,9 @@
         "in_degree": 1,
         "out_degree": 6,
         "total_degree": 7,
-        "pagerank": 0.013753,
-        "betweenness_centrality": 0.0079,
-        "closeness_centrality": 0.3762
+        "pagerank": 0.013081,
+        "betweenness_centrality": 0.007,
+        "closeness_centrality": 0.3775
       },
       {
         "id": "mol_pdb_3nxu",
@@ -5621,9 +5713,9 @@
         "in_degree": 1,
         "out_degree": 4,
         "total_degree": 5,
-        "pagerank": 0.011464,
-        "betweenness_centrality": 0.0044,
-        "closeness_centrality": 0.3819
+        "pagerank": 0.010774,
+        "betweenness_centrality": 0.0038,
+        "closeness_centrality": 0.3831
       },
       {
         "id": "mol_pdb_4wnu",
@@ -5637,9 +5729,9 @@
         "in_degree": 2,
         "out_degree": 3,
         "total_degree": 5,
-        "pagerank": 0.009059,
-        "betweenness_centrality": 0.0061,
-        "closeness_centrality": 0.3725
+        "pagerank": 0.008589,
+        "betweenness_centrality": 0.0057,
+        "closeness_centrality": 0.3738
       },
       {
         "id": "mol_pdb_1r9o",
@@ -5653,9 +5745,9 @@
         "in_degree": 3,
         "out_degree": 3,
         "total_degree": 6,
-        "pagerank": 0.010379,
-        "betweenness_centrality": 0.0137,
-        "closeness_centrality": 0.38
+        "pagerank": 0.009832,
+        "betweenness_centrality": 0.0126,
+        "closeness_centrality": 0.3812
       },
       {
         "id": "mol_muc5b",
@@ -5669,9 +5761,9 @@
         "in_degree": 1,
         "out_degree": 1,
         "total_degree": 2,
-        "pagerank": 0.006496,
-        "betweenness_centrality": 0.0034,
-        "closeness_centrality": 0.3248
+        "pagerank": 0.006275,
+        "betweenness_centrality": 0.0033,
+        "closeness_centrality": 0.3249
       },
       {
         "id": "tx_acei_lisinopril",
@@ -5685,9 +5777,9 @@
         "in_degree": 2,
         "out_degree": 3,
         "total_degree": 5,
-        "pagerank": 0.008075,
-        "betweenness_centrality": 0.0326,
-        "closeness_centrality": 0.3585
+        "pagerank": 0.007856,
+        "betweenness_centrality": 0.0312,
+        "closeness_centrality": 0.3598
       },
       {
         "id": "tx_sglt2i",
@@ -5701,9 +5793,9 @@
         "in_degree": 2,
         "out_degree": 3,
         "total_degree": 5,
-        "pagerank": 0.008483,
-        "betweenness_centrality": 0.0118,
-        "closeness_centrality": 0.3689
+        "pagerank": 0.008127,
+        "betweenness_centrality": 0.0114,
+        "closeness_centrality": 0.3684
       },
       {
         "id": "tx_mart_dpi",
@@ -5717,9 +5809,9 @@
         "in_degree": 1,
         "out_degree": 5,
         "total_degree": 6,
-        "pagerank": 0.00874,
-        "betweenness_centrality": 0.0231,
-        "closeness_centrality": 0.3897
+        "pagerank": 0.008403,
+        "betweenness_centrality": 0.0229,
+        "closeness_centrality": 0.3909
       },
       {
         "id": "tx_pharmacist_smr",
@@ -5733,9 +5825,9 @@
         "in_degree": 1,
         "out_degree": 8,
         "total_degree": 9,
-        "pagerank": 0.012355,
-        "betweenness_centrality": 0.0525,
-        "closeness_centrality": 0.4343
+        "pagerank": 0.011827,
+        "betweenness_centrality": 0.05,
+        "closeness_centrality": 0.435
       },
       {
         "id": "tx_home_bp",
@@ -5749,9 +5841,9 @@
         "in_degree": 0,
         "out_degree": 1,
         "total_degree": 1,
-        "pagerank": 0.002565,
+        "pagerank": 0.002523,
         "betweenness_centrality": 0.0,
-        "closeness_centrality": 0.2648
+        "closeness_centrality": 0.2655
       },
       {
         "id": "tx_vcse_sp",
@@ -5765,9 +5857,9 @@
         "in_degree": 1,
         "out_degree": 1,
         "total_degree": 2,
-        "pagerank": 0.005727,
-        "betweenness_centrality": 0.0032,
-        "closeness_centrality": 0.2946
+        "pagerank": 0.005595,
+        "betweenness_centrality": 0.0031,
+        "closeness_centrality": 0.2939
       },
       {
         "id": "prim_p08",
@@ -5781,9 +5873,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.006797,
-        "betweenness_centrality": 0.0056,
-        "closeness_centrality": 0.3378
+        "pagerank": 0.006501,
+        "betweenness_centrality": 0.0055,
+        "closeness_centrality": 0.3377
       },
       {
         "id": "prim_a01d",
@@ -5797,9 +5889,9 @@
         "in_degree": 4,
         "out_degree": 3,
         "total_degree": 7,
-        "pagerank": 0.014604,
-        "betweenness_centrality": 0.03,
-        "closeness_centrality": 0.3762
+        "pagerank": 0.013806,
+        "betweenness_centrality": 0.0272,
+        "closeness_centrality": 0.3775
       },
       {
         "id": "prim_p09",
@@ -5813,9 +5905,9 @@
         "in_degree": 1,
         "out_degree": 3,
         "total_degree": 4,
-        "pagerank": 0.011848,
-        "betweenness_centrality": 0.0103,
-        "closeness_centrality": 0.3585
+        "pagerank": 0.010953,
+        "betweenness_centrality": 0.0101,
+        "closeness_centrality": 0.3649
       },
       {
         "id": "prim_p13",
@@ -5829,9 +5921,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.006311,
-        "betweenness_centrality": 0.0029,
-        "closeness_centrality": 0.3393
+        "pagerank": 0.006076,
+        "betweenness_centrality": 0.0028,
+        "closeness_centrality": 0.3392
       },
       {
         "id": "prim_p20",
@@ -5845,9 +5937,9 @@
         "in_degree": 1,
         "out_degree": 6,
         "total_degree": 7,
-        "pagerank": 0.011614,
-        "betweenness_centrality": 0.0128,
-        "closeness_centrality": 0.4064
+        "pagerank": 0.010788,
+        "betweenness_centrality": 0.0124,
+        "closeness_centrality": 0.4074
       },
       {
         "id": "prim_a01g",
@@ -5861,9 +5953,9 @@
         "in_degree": 1,
         "out_degree": 3,
         "total_degree": 4,
-        "pagerank": 0.009668,
-        "betweenness_centrality": 0.0215,
-        "closeness_centrality": 0.3455
+        "pagerank": 0.009346,
+        "betweenness_centrality": 0.0211,
+        "closeness_centrality": 0.3453
       },
       {
         "id": "prim_a01h",
@@ -5877,9 +5969,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.008546,
-        "betweenness_centrality": 0.0103,
-        "closeness_centrality": 0.3115
+        "pagerank": 0.008299,
+        "betweenness_centrality": 0.0102,
+        "closeness_centrality": 0.3117
       },
       {
         "id": "prim_p22",
@@ -5893,9 +5985,9 @@
         "in_degree": 2,
         "out_degree": 3,
         "total_degree": 5,
-        "pagerank": 0.014049,
-        "betweenness_centrality": 0.0268,
-        "closeness_centrality": 0.3636
+        "pagerank": 0.013575,
+        "betweenness_centrality": 0.0263,
+        "closeness_centrality": 0.3632
       },
       {
         "id": "prim_x03",
@@ -5907,11 +5999,11 @@
         "metric": "Active-Space Quantum Subspace / Phase Estimation for `PDB 1O86` Human ACE Zn2+ + Lisinopril \u2014 Contract: Targets strongly polarized HEXXH Zn2+ d-shell + oxyanion charge transfer where classical CCSD(T)/DMRG accuracy degrades. [kind: composite \u00b7 defining_paper: McClean, Schwartz, Carter, de Jong (2017)]",
         "epistemic_status": "Era III\u2013IV Projected FTQC Crossover",
         "in_degree": 5,
-        "out_degree": 5,
-        "total_degree": 10,
-        "pagerank": 0.024574,
-        "betweenness_centrality": 0.0474,
-        "closeness_centrality": 0.38
+        "out_degree": 6,
+        "total_degree": 11,
+        "pagerank": 0.026479,
+        "betweenness_centrality": 0.0482,
+        "closeness_centrality": 0.3929
       },
       {
         "id": "prim_p04",
@@ -5925,9 +6017,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.009647,
-        "betweenness_centrality": 0.0126,
-        "closeness_centrality": 0.3065
+        "pagerank": 0.00936,
+        "betweenness_centrality": 0.0123,
+        "closeness_centrality": 0.3068
       },
       {
         "id": "era_i",
@@ -5941,9 +6033,9 @@
         "in_degree": 3,
         "out_degree": 2,
         "total_degree": 5,
-        "pagerank": 0.013408,
-        "betweenness_centrality": 0.0146,
-        "closeness_centrality": 0.3707
+        "pagerank": 0.012435,
+        "betweenness_centrality": 0.0145,
+        "closeness_centrality": 0.372
       },
       {
         "id": "era_ii",
@@ -5957,9 +6049,9 @@
         "in_degree": 5,
         "out_degree": 4,
         "total_degree": 9,
-        "pagerank": 0.021848,
-        "betweenness_centrality": 0.0547,
-        "closeness_centrality": 0.3979
+        "pagerank": 0.020435,
+        "betweenness_centrality": 0.0533,
+        "closeness_centrality": 0.399
       },
       {
         "id": "era_iii",
@@ -5973,9 +6065,9 @@
         "in_degree": 4,
         "out_degree": 2,
         "total_degree": 6,
-        "pagerank": 0.016669,
-        "betweenness_centrality": 0.0318,
-        "closeness_centrality": 0.4021
+        "pagerank": 0.015781,
+        "betweenness_centrality": 0.0277,
+        "closeness_centrality": 0.4031
       },
       {
         "id": "era_iv",
@@ -5989,9 +6081,9 @@
         "in_degree": 5,
         "out_degree": 2,
         "total_degree": 7,
-        "pagerank": 0.018781,
-        "betweenness_centrality": 0.0275,
-        "closeness_centrality": 0.3689
+        "pagerank": 0.017936,
+        "betweenness_centrality": 0.0267,
+        "closeness_centrality": 0.3702
       },
       {
         "id": "plat_nexus_helios",
@@ -6005,9 +6097,9 @@
         "in_degree": 3,
         "out_degree": 2,
         "total_degree": 5,
-        "pagerank": 0.011833,
-        "betweenness_centrality": 0.0097,
-        "closeness_centrality": 0.3486
+        "pagerank": 0.011165,
+        "betweenness_centrality": 0.0098,
+        "closeness_centrality": 0.35
       },
       {
         "id": "plat_haiqu",
@@ -6021,9 +6113,9 @@
         "in_degree": 3,
         "out_degree": 0,
         "total_degree": 3,
-        "pagerank": 0.012069,
-        "betweenness_centrality": 0.0018,
-        "closeness_centrality": 0.3304
+        "pagerank": 0.011132,
+        "betweenness_centrality": 0.0016,
+        "closeness_centrality": 0.3362
       },
       {
         "id": "plat_jij_highs",
@@ -6037,9 +6129,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.009045,
+        "pagerank": 0.00852,
         "betweenness_centrality": 0.0019,
-        "closeness_centrality": 0.3167
+        "closeness_centrality": 0.3169
       },
       {
         "id": "plat_hqs_qprotsim",
@@ -6053,9 +6145,9 @@
         "in_degree": 2,
         "out_degree": 0,
         "total_degree": 2,
-        "pagerank": 0.008451,
+        "pagerank": 0.008222,
         "betweenness_centrality": 0.0017,
-        "closeness_centrality": 0.2836
+        "closeness_centrality": 0.2831
       },
       {
         "id": "plat_multiomics",
@@ -6069,9 +6161,9 @@
         "in_degree": 1,
         "out_degree": 0,
         "total_degree": 1,
-        "pagerank": 0.005132,
+        "pagerank": 0.0049,
         "betweenness_centrality": 0.0,
-        "closeness_centrality": 0.2764
+        "closeness_centrality": 0.2831
       },
       {
         "id": "plat_modal_rhyme_hf",
@@ -6085,9 +6177,9 @@
         "in_degree": 2,
         "out_degree": 0,
         "total_degree": 2,
-        "pagerank": 0.008113,
-        "betweenness_centrality": 0.0022,
-        "closeness_centrality": 0.2744
+        "pagerank": 0.007895,
+        "betweenness_centrality": 0.0021,
+        "closeness_centrality": 0.274
       },
       {
         "id": "plat_text2wetlab",
@@ -6101,9 +6193,9 @@
         "in_degree": 1,
         "out_degree": 0,
         "total_degree": 1,
-        "pagerank": 0.004818,
+        "pagerank": 0.004681,
         "betweenness_centrality": 0.0,
-        "closeness_centrality": 0.3065
+        "closeness_centrality": 0.3056
       },
       {
         "id": "plat_medicus_discopy_moth",
@@ -6117,9 +6209,9 @@
         "in_degree": 2,
         "out_degree": 2,
         "total_degree": 4,
-        "pagerank": 0.011168,
-        "betweenness_centrality": 0.0075,
-        "closeness_centrality": 0.3585
+        "pagerank": 0.010368,
+        "betweenness_centrality": 0.0082,
+        "closeness_centrality": 0.3649
       },
       {
         "id": "plat_typesafe_jev",
@@ -6133,9 +6225,9 @@
         "in_degree": 0,
         "out_degree": 13,
         "total_degree": 13,
-        "pagerank": 0.016392,
-        "betweenness_centrality": 0.0649,
-        "closeness_centrality": 0.4199
+        "pagerank": 0.015549,
+        "betweenness_centrality": 0.0637,
+        "closeness_centrality": 0.4208
       },
       {
         "id": "plat_pyscf_ag2",
@@ -6149,9 +6241,9 @@
         "in_degree": 3,
         "out_degree": 0,
         "total_degree": 3,
-        "pagerank": 0.011067,
-        "betweenness_centrality": 0.0062,
-        "closeness_centrality": 0.329
+        "pagerank": 0.010687,
+        "betweenness_centrality": 0.0058,
+        "closeness_centrality": 0.3305
       },
       {
         "id": "plat_cyp3a4_gate1",
@@ -6165,9 +6257,9 @@
         "in_degree": 6,
         "out_degree": 0,
         "total_degree": 6,
-        "pagerank": 0.013351,
-        "betweenness_centrality": 0.0148,
-        "closeness_centrality": 0.3878
+        "pagerank": 0.012643,
+        "betweenness_centrality": 0.0138,
+        "closeness_centrality": 0.3889
       },
       {
         "id": "plat_opencyp_ftqc",
@@ -6181,9 +6273,9 @@
         "in_degree": 8,
         "out_degree": 0,
         "total_degree": 8,
-        "pagerank": 0.020026,
-        "betweenness_centrality": 0.0195,
-        "closeness_centrality": 0.3897
+        "pagerank": 0.019089,
+        "betweenness_centrality": 0.0184,
+        "closeness_centrality": 0.3909
       },
       {
         "id": "plat_jev_10ltc_cqa",
@@ -6197,9 +6289,9 @@
         "in_degree": 11,
         "out_degree": 2,
         "total_degree": 13,
-        "pagerank": 0.01908,
-        "betweenness_centrality": 0.0517,
-        "closeness_centrality": 0.4551
+        "pagerank": 0.018141,
+        "betweenness_centrality": 0.0503,
+        "closeness_centrality": 0.4556
       },
       {
         "id": "plat_opencyp_v1_1_thc",
@@ -6211,11 +6303,11 @@
         "metric": "Expands OpenCYP-FTQC to 13 QM/MM FCIDUMPs (CAS(11e,11o) 5TE8 213,444 dets, matched-S=0 COPD CLR-MIC 7.15 mHa vs ACE 1O86 0.00566 mHa) & empirical THC/SO(M) Delta-THC (1.95x\u20137.01x compression, |dE|<=0.61 mHa, M=26 crossover). [fcidump_files: 13 \u00b7 max_thc_fci_err_mha: 0.6124 \u00b7 delta_thc_compression: 1.95x-7.01x \u00b7 singlet_copd_err_mha: 7.1487 \u00b7 receipt_sha256: f06654228aab76bca3de3574491e73fa9e8ad1541a033995dae8370e2a9d77a6]",
         "epistemic_status": "Era III\u2013IV Projected FTQC Crossover",
         "in_degree": 10,
-        "out_degree": 2,
-        "total_degree": 12,
-        "pagerank": 0.029638,
-        "betweenness_centrality": 0.0367,
-        "closeness_centrality": 0.4153
+        "out_degree": 3,
+        "total_degree": 13,
+        "pagerank": 0.031191,
+        "betweenness_centrality": 0.0375,
+        "closeness_centrality": 0.4231
       },
       {
         "id": "plat_cqwm_v0_1",
@@ -6229,9 +6321,9 @@
         "in_degree": 11,
         "out_degree": 3,
         "total_degree": 14,
-        "pagerank": 0.027769,
-        "betweenness_centrality": 0.0647,
-        "closeness_centrality": 0.472
+        "pagerank": 0.026181,
+        "betweenness_centrality": 0.0622,
+        "closeness_centrality": 0.4724
       },
       {
         "id": "plat_cqwm_v0_2_helios",
@@ -6245,9 +6337,9 @@
         "in_degree": 8,
         "out_degree": 1,
         "total_degree": 9,
-        "pagerank": 0.021692,
-        "betweenness_centrality": 0.0263,
-        "closeness_centrality": 0.427
+        "pagerank": 0.020465,
+        "betweenness_centrality": 0.0253,
+        "closeness_centrality": 0.4278
       },
       {
         "id": "plat_opencyp_v1_2_faers_val",
@@ -6261,9 +6353,9 @@
         "in_degree": 9,
         "out_degree": 1,
         "total_degree": 10,
-        "pagerank": 0.023741,
-        "betweenness_centrality": 0.0249,
-        "closeness_centrality": 0.4343
+        "pagerank": 0.022084,
+        "betweenness_centrality": 0.0223,
+        "closeness_centrality": 0.435
       },
       {
         "id": "plat_cqwm_v0_3_depot_8q_comb",
@@ -6275,11 +6367,11 @@
         "metric": "Zero-fit 9-state human hepatocyte/enterocyte depot (Kp,uu=1.4, PMID 25989229) + PXR world model closing PMID 38393578 (GMFE=1.236, 7/7 in 2-fold, r=0.967), elderly PMID 17635500 (IV 2.21x/PO 5.42x), & PMID 21937987 + live 8q Guppy->HUGR Depot Quantum Comb on Nexus Helios-1E-lite (8,192 shots, 98.79% ASPS, N_total=0.837, Delta_N_depot=0.398; 19q 1 TiB crossover). [pmid38393578_gmfe: 1.236 \u00b7 within_2fold_visits: 7/7 \u00b7 emulator_shots_8q: 8192 \u00b7 asps_acceptance_rate: 0.987915 \u00b7 depot_causal_break_tvd: 0.398265 \u00b7 liouvillian_1tib_comb_qubits: 19 \u00b7 receipt_sha256: 66ef29086f39e99938b4efa9765c565d4ca6541a891ec2692725c73d3e6f931e]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 11,
-        "out_degree": 2,
-        "total_degree": 13,
-        "pagerank": 0.038423,
-        "betweenness_centrality": 0.0578,
-        "closeness_centrality": 0.4551
+        "out_degree": 3,
+        "total_degree": 14,
+        "pagerank": 0.038849,
+        "betweenness_centrality": 0.0596,
+        "closeness_centrality": 0.4583
       },
       {
         "id": "plat_clinical_swarmworld_v0_1",
@@ -6293,9 +6385,9 @@
         "in_degree": 8,
         "out_degree": 1,
         "total_degree": 9,
-        "pagerank": 0.023375,
-        "betweenness_centrality": 0.0216,
-        "closeness_centrality": 0.4246
+        "pagerank": 0.021672,
+        "betweenness_centrality": 0.0212,
+        "closeness_centrality": 0.4254
       },
       {
         "id": "plat_clinical_swarmworld_v0_2",
@@ -6309,9 +6401,9 @@
         "in_degree": 10,
         "out_degree": 0,
         "total_degree": 10,
-        "pagerank": 0.032426,
-        "betweenness_centrality": 0.0329,
-        "closeness_centrality": 0.4246
+        "pagerank": 0.029397,
+        "betweenness_centrality": 0.0324,
+        "closeness_centrality": 0.4254
       },
       {
         "id": "plat_moth_tessa_bipartite",
@@ -6323,11 +6415,11 @@
         "metric": "Zero-SWAP bipartite Tessa encoding (Bultrini arXiv:2611.18440v1) + 6 live Moth Quantum API jobs (mode='emu', 0 QPU shots): 3x3 9q (32 NCL PCNs) & 6x6 36q (200 slots, 2C+C bits), Proposition 1 <1e-15 parity, live qpixl-v1 aer (r=0.9989) vs fake_fez raw (MAE=0.0622) -> mean_std DRR (MAE=0.0546, -12.2%), tessa-image-v1 pair RGB MAE=0.0101, blur-core-v1 32x6 winter surge Gini 0.0831->0.0536, and 192-aa ABCC8+CYP3A4 50.0% NISQ exact AA proving H-LTC-02 OPEN. [live_moth_jobs: 6 \u00b7 physical_qpu_shots: 0 \u00b7 qpixl_aer_pearson_r: 0.99891 \u00b7 qpixl_fake_fez_drr_mae: 0.05459 \u00b7 pgx_abcc8_cyp3a4_exact_aa_pct: 50.0 \u00b7 leaderboard_tessa_q_true: 0.5685 \u00b7 receipt_sha256: e1eab92b068eeea09e616be5f1e59c76fbc28e2a22eb7a93946204587f641886]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 8,
-        "out_degree": 1,
-        "total_degree": 9,
-        "pagerank": 0.027606,
-        "betweenness_centrality": 0.0521,
-        "closeness_centrality": 0.4444
+        "out_degree": 2,
+        "total_degree": 10,
+        "pagerank": 0.028668,
+        "betweenness_centrality": 0.055,
+        "closeness_centrality": 0.4556
       },
       {
         "id": "plat_zx_pictures_cpm",
@@ -6339,11 +6431,27 @@
         "metric": "Open-box ZX phase-gadget + Gray-code Hopf compiler & CPM doubled-wire causality auditor (Coecke & Gogioso 2023; Coecke & Kissinger doi:10.1017/9781316219317): 8q 3-body NCL HUBO 52->28 CNOTs (-46.2%, ||dU||=1.7e-15 vs 0L HiGHS MILP), CQWM ASPS noise-cup barrier, Sure-Box trace preservation (<5e-16), H-LTC-04 T1 Maybe-Box bias (-7.23 pp), and 4,096-shot Guppy 1.0 -> HUGR Selene Test Computing. [hubo_cnot_reduction_pct: 46.15 \u00b7 hubo_unitary_err: 1.6910413304902302e-15 \u00b7 hltc04_t1_bias_pp: -7.234 \u00b7 selene_hugr_shots: 4096 \u00b7 physical_qpu_shots: 0 \u00b7 receipt_sha256: e20cef32af75a0edd8e504961377ac032a53269d1d2bb9741bff0673e34cfd5d]",
         "epistemic_status": "Verified Receipt / Ontology Grounded (0 QPU Shots)",
         "in_degree": 5,
-        "out_degree": 3,
+        "out_degree": 4,
+        "total_degree": 9,
+        "pagerank": 0.024019,
+        "betweenness_centrality": 0.0326,
+        "closeness_centrality": 0.4162
+      },
+      {
+        "id": "plat_ibm_heron_qiskit_sqd",
+        "label": "IBM Heron r2 (ibm_fez 156q) + Qiskit/skills SQD, xslow & Antigravity Curation",
+        "category": "Platform_Receipt",
+        "layer": 7,
+        "tier": "Layer 7 \u00b7 Era: Era I-III",
+        "external_id": "SHA256:98cb05deb786 ()",
+        "metric": "Live 156-qubit IBM Heron r2 (ibm_fez, Job dc8bqk9h8vic73c8vu3g, 11.0s / 600s Open Plan used, 32,768 physical shots) + Qiskit/skills: 20q OpenCYP-FTQC Heavy-Hex LUCJ -> SQD (CYP3A4 1TQN 0.553 mHa & ACE 1O86 0.000 mHa vs 0L FCI + uniform-random SQD control), 9q Tessa 32-PCN DRR MAE 0.0280 (r=0.989), 8q CQWM Comb coherent echo 0.0034 vs mid-reset 0.3186 (xslow node_both 0.0000, 72.9% kept), 2q if_else Test Computing 89.97%, offline 8q OBP, & 140/140 [0,1] PDF bounding-box literature cells. [ibm_job_id: dc8bqk9h8vic73c8vu3g \u00b7 qpu_seconds_billed: 11.0 \u00b7 physical_qpu_shots: 32768 \u00b7 cyp3a4_1tqn_sqd_err_mha: 0.5526 \u00b7 tessa_ibm_fez_drr_mae: 0.027971 \u00b7 comb_echo_separation: 0.315186 \u00b7 curated_pdf_boxes: 140 \u00b7 receipt_sha256: 98cb05deb7863ab0384a0ebc9bd87612fc98944fd1aa989927e11ab8182cec4e]",
+        "epistemic_status": "Verified Live 156q IBM Heron QPU Receipt (11.0s / 600s, 0L Floor Paired)",
+        "in_degree": 8,
+        "out_degree": 0,
         "total_degree": 8,
-        "pagerank": 0.022635,
-        "betweenness_centrality": 0.0298,
-        "closeness_centrality": 0.4043
+        "pagerank": 0.029011,
+        "betweenness_centrality": 0.0194,
+        "closeness_centrality": 0.4231
       },
       {
         "id": "haz_h_ltc_01",
@@ -6357,9 +6465,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.006532,
+        "pagerank": 0.00616,
         "betweenness_centrality": 0.0011,
-        "closeness_centrality": 0.3535
+        "closeness_centrality": 0.3532
       },
       {
         "id": "haz_h_ltc_02",
@@ -6373,9 +6481,9 @@
         "in_degree": 2,
         "out_degree": 8,
         "total_degree": 10,
-        "pagerank": 0.016419,
-        "betweenness_centrality": 0.0371,
-        "closeness_centrality": 0.427
+        "pagerank": 0.015086,
+        "betweenness_centrality": 0.0338,
+        "closeness_centrality": 0.4278
       },
       {
         "id": "haz_h_ltc_03",
@@ -6389,9 +6497,9 @@
         "in_degree": 1,
         "out_degree": 2,
         "total_degree": 3,
-        "pagerank": 0.004348,
+        "pagerank": 0.004203,
         "betweenness_centrality": 0.0007,
-        "closeness_centrality": 0.3585
+        "closeness_centrality": 0.3581
       },
       {
         "id": "haz_h_ltc_04",
@@ -6403,11 +6511,11 @@
         "metric": "Conflation of cloud emulator / biophysical toy models with validated RCT clinical efficacy \u2014 Statutory DCB0129 (Epistemic Demarcation) + DCB0160 (ICB CSO Gate) clinical safety status: OPEN (mandatory human GP/Pharmacist/CSO sign-off). [status: OPEN \u00b7 standard: DCB0129 (Epistemic Demarcation) + DCB0160 (ICB CSO Gate)]",
         "epistemic_status": "OPEN Statutory Hazard (NHS DCB0129 & DCB0160)",
         "in_degree": 2,
-        "out_degree": 7,
-        "total_degree": 9,
-        "pagerank": 0.015431,
-        "betweenness_centrality": 0.0267,
-        "closeness_centrality": 0.4199
+        "out_degree": 8,
+        "total_degree": 10,
+        "pagerank": 0.017529,
+        "betweenness_centrality": 0.0291,
+        "closeness_centrality": 0.4278
       },
       {
         "id": "haz_h_ltc_05",
@@ -6421,9 +6529,9 @@
         "in_degree": 1,
         "out_degree": 1,
         "total_degree": 2,
-        "pagerank": 0.003967,
+        "pagerank": 0.00385,
         "betweenness_centrality": 0.0024,
-        "closeness_centrality": 0.3502
+        "closeness_centrality": 0.35
       },
       {
         "id": "haz_h_ltc_06",
@@ -6437,9 +6545,9 @@
         "in_degree": 1,
         "out_degree": 1,
         "total_degree": 2,
-        "pagerank": 0.004183,
+        "pagerank": 0.004078,
         "betweenness_centrality": 0.0053,
-        "closeness_centrality": 0.3077
+        "closeness_centrality": 0.308
       }
     ],
     "edges": [
@@ -7492,6 +7600,54 @@
         "target": "plat_zx_pictures_cpm",
         "relation": "GOVERNS_CLINICAL_RISK_OF",
         "weight": "Asymmetric T1 relaxation under-reports post-selected adverse events by -7.23 pp (35.0% -> 27.8%), proving H-LTC-04 must stay OPEN"
+      },
+      {
+        "source": "plat_opencyp_v1_1_thc",
+        "target": "plat_ibm_heron_qiskit_sqd",
+        "relation": "BENCHMARKED_ON_HERON_SQD_IN",
+        "weight": "20q Heavy-Hex LUCJ -> qiskit-addon-sqd (spin_sq=0.0) on live 156q ibm_fez reaches 0.553 mHa on CYP3A4 1TQN (+7.15 mHa CC error) & 0.000 mHa on ACE 1O86 vs 0L FCI"
+      },
+      {
+        "source": "mol_cyp3a4",
+        "target": "plat_ibm_heron_qiskit_sqd",
+        "relation": "SAMPLED_ON_PHYSICAL_QPU_IN",
+        "weight": "Live ibm_fez Job dc8bqk9h8vic73c8vu3g samples CAS(10e,10o) Clarithromycin MIC (330 CZ, depth 49) paired with uniform-random SQD control"
+      },
+      {
+        "source": "mol_pdb_1o86",
+        "target": "plat_ibm_heron_qiskit_sqd",
+        "relation": "VERIFIED_AS_0L_CONTROL_IN",
+        "weight": "Closed-shell ACE-Lisinopril Zn2+ CAS(12e,10o) control verified at 0.000 mHa on live ibm_fez (zero quantum speedup claimed)"
+      },
+      {
+        "source": "plat_moth_tessa_bipartite",
+        "target": "plat_ibm_heron_qiskit_sqd",
+        "relation": "VALIDATED_ON_REAL_IBM_FEZ_IN",
+        "weight": "Upgrades Receipt #19 fake_fez stand-in to live ibm_fez 9q 32-PCN Tessa readout (Raw MAE 0.0491 -> DRR 0.0280, r=0.989)"
+      },
+      {
+        "source": "plat_cqwm_v0_3_depot_8q_comb",
+        "target": "plat_ibm_heron_qiskit_sqd",
+        "relation": "TESTED_WITH_XSLOW_CHECKS_IN",
+        "weight": "Live ibm_fez 8q Comb separates coherent bath echo (0.0034; xslow node_both 0.0000 at 72.9% kept) from mid-reset Markov bath (0.3186)"
+      },
+      {
+        "source": "plat_zx_pictures_cpm",
+        "target": "plat_ibm_heron_qiskit_sqd",
+        "relation": "EXECUTED_IF_ELSE_SURE_BOX_ON",
+        "weight": "Ch. 2.4 2q dynamic if_else Quantum Test Computing achieves 89.97% Sure-Box fidelity across 100% of live ibm_fez shots + 8q offline OBP"
+      },
+      {
+        "source": "prim_x03",
+        "target": "plat_ibm_heron_qiskit_sqd",
+        "relation": "BRIDGES_SQD_TO_FTQC_IN",
+        "weight": "Benchmarks sample-based diagonalization (arXiv:2405.05068) at 20q on ibm_fez (11.0s / 600s Open Plan) alongside 140/140 [0,1] PDF provenance boxes"
+      },
+      {
+        "source": "haz_h_ltc_04",
+        "target": "plat_ibm_heron_qiskit_sqd",
+        "relation": "GOVERNS_CLINICAL_RISK_OF",
+        "weight": "Hardware attestation gate enforces quantum_speedup_claimed=False, 0L classical floors, raw-vs-mitigated disclosure, and all 6 DCB0129 hazards OPEN"
       },
       {
         "source": "tx_acei_lisinopril",

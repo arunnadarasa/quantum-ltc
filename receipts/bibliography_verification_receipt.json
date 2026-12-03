@@ -1,5 +1,5 @@
 {
-  "total_entries": 74,
+  "total_entries": 76,
   "entries": [
     {
       "key": "ncl_ltc_lcs_v6_2026",
@@ -518,6 +518,20 @@
       "status": "VERIFIED",
       "verification_source": "arXiv API HTTP 200 (2012.13966) authors=['John van de Wetering']",
       "resolved_title": "ZX-calculus for the working quantum computer scientist"
+    },
+    {
+      "key": "robledo2025sqd",
+      "entry_type": "misc",
+      "status": "VERIFIED",
+      "verification_source": "arXiv API HTTP 200 (2405.05068) authors=['Javier Robledo-Moreno', 'Mario Motta', 'Holger Haas']",
+      "resolved_title": "Chemistry Beyond the Scale of Exact Diagonalization on a Quantum-Centric Supercomputer"
+    },
+    {
+      "key": "motta2023lucj",
+      "entry_type": "article",
+      "status": "VERIFIED",
+      "verification_source": "Crossref HTTP 200 (10.1039/D3SC02516K)",
+      "resolved_title": "Bridging physical intuition and hardware efficiency for correlated electronic states: the local unitary cluster Jastrow ansatz for electronic structure"
     }
   ]
 }
